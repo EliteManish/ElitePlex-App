@@ -4,16 +4,16 @@
   Reads the same version.json the app itself uses for update checks, so the
   website always shows the latest changelog and APK download link.
 
-  Sources are tried in parallel. The highest versionCode wins, so a newer
-  local version.json can be published before the public updates repo catches up.
+  Both mirrors are tried in parallel and the highest versionCode wins, so the
+  site picks up a new release as soon as version.json is updated in the
+  ElitePlex-updates repo.
 
   Exposes: window.ElitePlexVersion.load() -> Promise<version|null>
 */
 (() => {
   const SOURCES = [
     'https://cdn.jsdelivr.net/gh/EliteManish/ElitePlex-updates@main/version.json',
-    'https://raw.githubusercontent.com/EliteManish/ElitePlex-updates/main/version.json',
-    'version.json'
+    'https://raw.githubusercontent.com/EliteManish/ElitePlex-updates/main/version.json'
   ];
 
   const versionCode = value => {

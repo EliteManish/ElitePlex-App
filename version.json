@@ -1,7 +1,0 @@
-{
-  "versionName": "6.1.5",
-  "versionCode": 615,
-  "forceUpdate": false,
-  "changelog": "ElitePlex v6.1.5\n\u2022 Live TV now goes truly full-screen on Android TV, Google TV & Fire TV\n\u2022 TV playback no longer forces portrait or traps the Back button\n\u2022 Live TV closes safely back to the TV landscape layout\n\u2022 Picture-in-Picture is hidden on TVs and guarded on Android 7.x\n\u2022 Better Fire TV detection and remote-friendly nav focus\n\u2022 Ethernet-only TVs can install the app (WiFi no longer required)\n\u2022 Safer notifications and faster anti-tamper startup\n\u2022 Keeps all v6.1.4 features and fixes",
-  "downloadUrl": "https://github.com/EliteManish/ElitePlex-updates/releases/download/v6.1.5/ElitePlex.apk"
-}
