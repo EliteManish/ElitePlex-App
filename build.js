@@ -12,6 +12,7 @@ const root = __dirname;
 const publicFiles = [
   'index.html',
   'download.html',
+  'share.html',
   'version.js',
   'logo.png',
   'Home.png',
@@ -19,7 +20,8 @@ const publicFiles = [
   'Movies.png',
   'Series.png',
   'Video_Player.png',
-  'google5d3a41196d6adc6c.html'
+  'google5d3a41196d6adc6c.html',
+  '.well-known/assetlinks.json'
 ];
 
 const outputDirs = ['dist', 'build', 'public', 'out'];
@@ -30,7 +32,9 @@ for (const dir of outputDirs) {
   for (const file of publicFiles) {
     const source = path.join(root, file);
     if (fs.existsSync(source)) {
-      fs.copyFileSync(source, path.join(target, file));
+      const destination = path.join(target, file);
+      fs.mkdirSync(path.dirname(destination), { recursive: true });
+      fs.copyFileSync(source, destination);
     }
   }
 }

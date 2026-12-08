@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.eliteplex.app",
+      "sha256_cert_fingerprints": [
+        "E4:E5:AD:59:E3:92:EC:3F:77:79:66:81:57:86:8E:AB:B9:FF:62:EF:1D:00:28:88:88:92:3C:D4:88:95:48:B5"
+      ]
+    }
+  }
+]

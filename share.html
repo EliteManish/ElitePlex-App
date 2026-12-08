@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Open in ElitePlex</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #000; color: #fff; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #0d0d0d;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+    .logo { width: 84px; height: 84px; border-radius: 18px; object-fit: cover; margin-bottom: 18px; }
+    h1 { font-size: 22px; margin: 0 0 8px; letter-spacing: .2px; }
+    .title { font-size: 17px; font-weight: 700; margin: 14px 0 4px; word-break: break-word; }
+    .meta { font-size: 13px; color: #a6a6a6; margin-bottom: 22px; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; min-height: 54px; border-radius: 28px;
+      background: #fff; color: #000; font-weight: 800; font-size: 15px;
+      text-decoration: none; border: 0; cursor: pointer; margin-bottom: 10px;
+    }
+    .btn.secondary { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.28); }
+    .hint { font-size: 12px; color: #7c7c7c; line-height: 1.6; margin-top: 14px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="logo.png" alt="ElitePlex">
+    <h1>ElitePlex</h1>
+    <div id="title" class="title hidden"></div>
+    <div id="meta" class="meta"></div>
+
+    <a id="openBtn" class="btn" href="#">▶ OPEN IN ELITEPLEX</a>
+    <button id="copyBtn" class="btn secondary" type="button">COPY SHARE LINK</button>
+
+    <p class="hint">
+      App installed? The link opens the title in the same provider it was shared from.
+      If nothing happens, tap <strong>Open in ElitePlex</strong>, or install the app from
+      <a href="https://eliteplex.pages.dev/download.html" style="color:#fff">eliteplex.pages.dev</a>.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get('id') || '';
+      var name = params.get('name') || '';
+      var provider = params.get('provider') || '';
+      var poster = params.get('poster') || '';
+      var isTv = params.get('tv') === '1';
+      var providerNames = {
+        moviebox: 'MovieBox', anifam: 'AniFam', castle: 'Castle', mxplayer: 'MX Player'
+      };
+
+      var titleEl = document.getElementById('title');
+      var metaEl = document.getElementById('meta');
+      var openBtn = document.getElementById('openBtn');
+      var copyBtn = document.getElementById('copyBtn');
+
+      var shareUrl = window.location.href;
+
+      // Rebuild the custom-scheme link with exactly the same payload.
+      var deepParams = new URLSearchParams(params.toString());
+      var deepLink = 'eliteplex://open?' + deepParams.toString();
+
+      if (name) {
+        titleEl.textContent = name;
+        titleEl.classList.remove('hidden');
+      } else {
+        titleEl.textContent = id ? 'Shared on ElitePlex' : 'ElitePlex';
+        titleEl.classList.remove('hidden');
+      }
+
+      metaEl.textContent = (isTv ? 'Series' : 'Movie') +
+        (provider ? ' · ' + (providerNames[provider] || provider) : '');
+
+      openBtn.href = id ? deepLink : 'https://eliteplex.pages.dev/';
+      copyBtn.onclick = function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            copyBtn.textContent = 'LINK COPIED ✓';
+          });
+        } else {
+          window.prompt('Copy this link:', shareUrl);
+        }
+      };
+
+      // Android App Links opens the app directly when assetlinks.json is published.
+      // This custom-scheme attempt covers installs where verification is still pending.
+      if (id) {
+        var opened = false;
+        function markOpened() { opened = true; }
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) markOpened();
+        });
+        window.addEventListener('blur', markOpened);
+        setTimeout(function () {
+          if (!opened) window.location.href = deepLink;
+        }, 500);
+      }
+    })();
+  </script>
+</body>
+</html>
