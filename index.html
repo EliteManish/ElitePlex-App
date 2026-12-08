@@ -1,2448 +1,426 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>ElitePlex — Unlimited Entertainment</title>
-  <meta
-    name="description"
-    content="ElitePlex brings movies, TV shows and live entertainment together in one premium streaming experience."
-  />
-<meta name="theme-color" content="#050505" />
-<meta name="keywords" content="ElitePlex, Elite Plex, movies app, TV shows app, series app, live TV app, Android TV, Android entertainment app" />
-<meta name="author" content="ElitePlex" />
-<meta name="application-name" content="ElitePlex" />
-
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-
-<link rel="canonical" href="https://eliteplex.pages.dev/" />
-
-<link
-  rel="icon"
-  type="image/png"
-  href="https://eliteplex.pages.dev/logo.png"
-/>
-
-<link
-  rel="apple-touch-icon"
-  href="https://eliteplex.pages.dev/logo.png"
-/>
-
-<!-- Open Graph / Social Share -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="ElitePlex" />
-<meta property="og:title" content="ElitePlex — Movies, TV Shows & Live TV" />
-<meta
-  property="og:description"
-  content="Explore movies, TV shows, series and Live TV with ElitePlex on Android Mobile and Android TV."
-/>
-<meta property="og:url" content="https://eliteplex.pages.dev/" />
-
-<meta
-  property="og:image"
-  content="https://eliteplex.pages.dev/logo.png"
-/>
-
-<meta
-  property="og:image:secure_url"
-  content="https://eliteplex.pages.dev/logo.png"
-/>
-
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="ElitePlex Logo" />
-
-<!-- Twitter / X -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta
-  name="twitter:title"
-  content="ElitePlex — Movies, TV Shows & Live TV"
-/>
-<meta
-  name="twitter:description"
-  content="A modern entertainment experience for Android Mobile and Android TV."
-/>
-<meta
-  name="twitter:image"
-  content="https://eliteplex.pages.dev/logo.png?v=2"
-/>
-<meta
-  name="twitter:image:alt"
-  content="ElitePlex Logo"
-/>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <style>
-    :root {
-      --bg: #050505;
-      --bg-2: #090909;
-      --card: rgba(255, 255, 255, 0.055);
-      --card-hover: rgba(255, 255, 255, 0.085);
-      --border: rgba(255, 255, 255, 0.10);
-      --text: #ffffff;
-      --muted: #a5a5a5;
-      --muted-2: #707070;
-      --accent: #ffffff;
-      --accent-dark: #111111;
-      --danger: #ff2d55;
-      --radius: 24px;
-      --max: 1200px;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Inter", sans-serif;
-      background:
-        radial-gradient(circle at 50% -10%, rgba(255,255,255,.09), transparent 35%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.012) 1px, transparent 1px);
-      background-size: 70px 70px;
-      mask-image: linear-gradient(to bottom, black, transparent 80%);
-      z-index: -2;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-    }
-
-    .container {
-      width: min(calc(100% - 40px), var(--max));
-      margin: auto;
-    }
-
-    /* =========================
-       HEADER
-    ========================== */
-
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      padding: 16px 0;
-      transition: .35s ease;
-    }
-
-    header.scrolled {
-      background: rgba(5,5,5,.72);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid rgba(255,255,255,.07);
-    }
-
-    .nav {
-      height: 62px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px 0 16px;
-      border: 1px solid rgba(255,255,255,.09);
-      background: rgba(255,255,255,.045);
-      border-radius: 22px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 15px 60px rgba(0,0,0,.25);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      width: 39px;
-      height: 39px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: #111;
-      box-shadow: 0 0 25px rgba(255,255,255,.07);
-    }
-
-    .brand-name {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -.5px;
-    }
-
-    .brand-name span {
-      color: #aaa;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      margin-left: auto;
-      margin-right: 26px;
-    }
-
-    .nav-links a {
-      color: #aaa;
-      font-size: 13px;
-      font-weight: 600;
-      transition: .25s;
-    }
-
-    .nav-links a:hover {
-      color: white;
-    }
-
-    .nav-download {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 0 18px;
-      border-radius: 13px;
-      background: white;
-      color: #080808;
-      font-size: 13px;
-      font-weight: 800;
-      transition: .25s;
-    }
-
-    .nav-download:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(255,255,255,.12);
-    }
-
-    .menu-btn span {
-      display: block;
-      width: 16px;
-      height: 1.5px;
-      margin: 3px auto;
-      background: currentColor;
-    }
-
-    .menu-btn {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      background: rgba(255,255,255,.06);
-      color: white;
-      cursor: pointer;
-      font-size: 20px;
-    }
-
-    /* =========================
-       HERO
-    ========================== */
-
-    .hero {
-      min-height: 900px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      padding: 150px 0 90px;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 650px;
-      height: 650px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.055);
-      filter: blur(100px);
-      top: -300px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.045);
-      color: #c7c7c7;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .5px;
-      margin-bottom: 24px;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: white;
-      box-shadow: 0 0 15px white;
-    }
-
-    .hero h1 {
-      font-size: clamp(48px, 7vw, 82px);
-      line-height: .98;
-      letter-spacing: -4px;
-      max-width: 700px;
-      margin-bottom: 25px;
-    }
-
-    .hero h1 span {
-      color: #777;
-    }
-
-    .hero-description {
-      color: #999;
-      font-size: 16px;
-      line-height: 1.8;
-      max-width: 580px;
-      margin-bottom: 34px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      min-height: 52px;
-      padding: 0 22px;
-      border-radius: 15px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      font-size: 13px;
-      font-weight: 800;
-      border: 1px solid var(--border);
-      transition: .3s ease;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: white;
-      color: #080808;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 35px rgba(255,255,255,.13);
-    }
-
-    .btn-secondary {
-      background: rgba(255,255,255,.05);
-      color: white;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255,255,255,.09);
-      transform: translateY(-3px);
-    }
-
-    .hero-note {
-      color: #626262;
-      font-size: 11px;
-      margin-top: 16px;
-    }
-
-    /* Hero device */
-
-    .hero-visual {
-      position: relative;
-      min-height: 550px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .glow {
-      position: absolute;
-      width: 370px;
-      height: 370px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.07);
-      filter: blur(80px);
-    }
-
-    .device {
-      position: relative;
-      width: 280px;
-      height: 555px;
-      border: 7px solid #181818;
-      border-radius: 42px;
-      background: #0b0b0b;
-      box-shadow:
-        0 40px 100px rgba(0,0,0,.75),
-        inset 0 0 0 1px rgba(255,255,255,.09);
-      transform: rotate(-5deg);
-      z-index: 2;
-      overflow: hidden;
-    }
-
-    .device::before {
-      content: "";
-      position: absolute;
-      width: 90px;
-      height: 24px;
-      border-radius: 0 0 18px 18px;
-      background: #050505;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 5;
-    }
-
-    .device-screen {
-      height: 100%;
-      padding: 45px 15px 15px;
-      background:
-        linear-gradient(to bottom, transparent 35%, rgba(0,0,0,.9)),
-        radial-gradient(circle at 50% 25%, #333, #090909 60%);
-    }
-
-    .screen-logo {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 28px;
-    }
-
-    .screen-logo img {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-    }
-
-    .screen-logo strong {
-      font-size: 13px;
-    }
-
-    .screen-feature {
-      height: 205px;
-      border-radius: 18px;
-      background:
-        linear-gradient(to bottom, transparent 20%, rgba(0,0,0,.9)),
-        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=80")
-        center/cover;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 17px;
-      margin-bottom: 17px;
-    }
-
-    .screen-feature small {
-      color: #bbb;
-      font-size: 8px;
-      margin-bottom: 4px;
-    }
-
-    .screen-feature h3 {
-      font-size: 22px;
-      margin-bottom: 10px;
-    }
-
-    .screen-play {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: white;
-      color: black;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-    }
-
-    .screen-row {
-      display: flex;
-      gap: 8px;
-      overflow: hidden;
-    }
-
-    .poster {
-      min-width: 72px;
-      height: 102px;
-      border-radius: 10px;
-      background-size: cover;
-      background-position: center;
-    }
-
-    .poster:nth-child(1) {
-      background-image: url("https://i.postimg.cc/rmC6t5RZ/Screenshot-20260915-223730.png");
-    }
-
-    .poster:nth-child(2) {
-      background-image: url("https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=300&q=80");
-    }
-
-    .poster:nth-child(3) {
-      background-image: url("https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=300&q=80");
-    }
-
-    .poster:nth-child(4) {
-      background-image: url("https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=300&q=80");
-    }
-
-    .floating-card {
-      position: absolute;
-      z-index: 5;
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(17,17,17,.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: 0 20px 50px rgba(0,0,0,.4);
-    }
-
-    .floating-card.one {
-      left: 0;
-      top: 115px;
-    }
-
-    .floating-card.two {
-      right: -10px;
-      bottom: 95px;
-    }
-
-    .floating-card strong {
-      display: block;
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-
-    .floating-card span {
-      color: #777;
-      font-size: 10px;
-    }
-
-
-
-    .logo-frame {
-      position: relative;
-      width: min(100%, 460px);
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 42px;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(255,255,255,.10), transparent 34%),
-        linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.018));
-      box-shadow:
-        0 45px 110px rgba(0,0,0,.68),
-        inset 0 1px 0 rgba(255,255,255,.08);
-      transform: rotate(-3deg);
-      z-index: 2;
-    }
-
-    .logo-frame::before {
-      content: "";
-      position: absolute;
-      width: 74%;
-      height: 74%;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.10);
-      box-shadow: 0 0 90px rgba(255,255,255,.08);
-    }
-
-    .logo-frame::after {
-      content: "";
-      position: absolute;
-      inset: 18px;
-      border: 1px solid rgba(255,255,255,.055);
-      border-radius: 32px;
-      pointer-events: none;
-    }
-
-    .app-logo {
-      position: relative;
-      width: 190px;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 42px;
-      box-shadow:
-        0 25px 65px rgba(0,0,0,.65),
-        0 0 55px rgba(255,255,255,.10);
-      z-index: 3;
-    }
-
-    .logo-name {
-      position: absolute;
-      bottom: 28px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: #777;
-      z-index: 4;
-    }
-
-    .screenshot-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-
-    .screenshot-card {
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      background: rgba(255,255,255,.025);
-      box-shadow: 0 25px 70px rgba(0,0,0,.3);
-      transition: .35s ease;
-    }
-
-    .screenshot-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(255,255,255,.18);
-    }
-
-    .screenshot-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .screenshot-label {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-height: 70px;
-      padding: 0 22px;
-      border-top: 1px solid rgba(255,255,255,.07);
-    }
-
-    .screenshot-number {
-      color: #555;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    .screenshot-label strong {
-      font-size: 17px;
-    }
-
-    @media (max-width: 700px) {
-      .home-frame {
-        transform: none;
-        width: 100%;
-      }
-      .floating-card {
-        display: none;
-      }
-    }
-    /* =========================
-       STATS
-    ========================== */
-
-    .stats {
-      padding: 20px 0 100px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      background: rgba(255,255,255,.025);
-    }
-
-    .stat {
-      padding: 30px;
-      text-align: center;
-      border-right: 1px solid var(--border);
-    }
-
-    .stat:last-child {
-      border-right: 0;
-    }
-
-    .stat h3 {
-      font-size: 27px;
-      margin-bottom: 6px;
-    }
-
-    .stat p {
-      color: #777;
-      font-size: 12px;
-    }
-
-    /* =========================
-       SECTION
-    ========================== */
-
-    section {
-      position: relative;
-    }
-
-    .section {
-      padding: 110px 0;
-    }
-
-    .section-heading {
-      max-width: 650px;
-      margin-bottom: 50px;
-    }
-
-    .section-label {
-      color: #777;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 13px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(34px, 5vw, 53px);
-      line-height: 1.05;
-      letter-spacing: -2px;
-      margin-bottom: 15px;
-    }
-
-    .section-heading p {
-      color: #777;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    /* =========================
-       FEATURES
-    ========================== */
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .feature-card {
-      min-height: 240px;
-      padding: 27px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background:
-        radial-gradient(circle at 100% 0%, rgba(255,255,255,.055), transparent 40%),
-        var(--card);
-      transition: .35s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-5px);
-      background: var(--card-hover);
-      border-color: rgba(255,255,255,.16);
-    }
-
-    .feature-number {
-      color: #444;
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 55px;
-    }
-
-    .feature-card h3 {
-      font-size: 18px;
-      margin-bottom: 9px;
-    }
-
-    .feature-card p {
-      color: #777;
-      font-size: 12px;
-      line-height: 1.7;
-    }
-
-    /* =========================
-       CONTENT TYPES
-    ========================== */
-
-    .content-showcase {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .content-card {
-      height: 360px;
-      border-radius: 25px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      position: relative;
-      background-size: cover;
-      background-position: center;
-      transition: .4s ease;
-    }
-
-    .content-card:hover {
-      transform: translateY(-7px) scale(1.01);
-    }
-
-    .content-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to top, rgba(0,0,0,.95), transparent 65%);
-    }
-
-    .content-card:nth-child(1) {
-      background-image: url("https://eliteplex.pages.dev/Movies.png");
-    }
-
-    .content-card:nth-child(2) {
-      background-image: url("https://eliteplex.pages.dev/Series.png");
-    }
-
-    .content-card:nth-child(3) {
-      background-image: url("https://eliteplex.pages.dev/LiveTV.png");
-    }
-
-    .content-info {
-      position: absolute;
-      bottom: 25px;
-      left: 25px;
-      right: 25px;
-      z-index: 2;
-    }
-
-    .content-info span {
-      color: #aaa;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .content-info h3 {
-      font-size: 25px;
-      margin-top: 5px;
-    }
-
-    /* =========================
-       DEVICES
-    ========================== */
-
-    .devices {
-      padding: 120px 0;
-    }
-
-    .devices-box {
-      min-height: 500px;
-      border-radius: 30px;
-      border: 1px solid var(--border);
-      background:
-        radial-gradient(circle at 50% 20%, rgba(255,255,255,.08), transparent 40%),
-        rgba(255,255,255,.025);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      padding: 65px;
-      overflow: hidden;
-    }
-
-    .devices-text h2 {
-      font-size: clamp(35px, 5vw, 58px);
-      line-height: 1;
-      letter-spacing: -2.5px;
-      margin-bottom: 18px;
-    }
-
-    .devices-text p {
-      color: #777;
-      font-size: 14px;
-      line-height: 1.8;
-      max-width: 470px;
-      margin-bottom: 27px;
-    }
-
-    .device-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 30px;
-    }
-
-    .device-tag {
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: rgba(255,255,255,.055);
-      border: 1px solid var(--border);
-      color: #aaa;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .tv-illustration {
-      height: 310px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-
-    .tv {
-      width: 390px;
-      height: 230px;
-      border: 7px solid #171717;
-      border-radius: 17px;
-      background: #080808;
-      box-shadow: 0 30px 80px rgba(0,0,0,.55);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .tv::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: -55px;
-      transform: translateX(-50%);
-      width: 90px;
-      height: 65px;
-      background: #151515;
-      clip-path: polygon(25% 0,75% 0,100% 100%,0 100%);
-    }
-
-    .tv-screen {
-      height: 100%;
-      padding: 20px;
-      background:
-        linear-gradient(to bottom, rgba(0,0,0,.1), rgba(0,0,0,.8)),
-        url("https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1000&q=80")
-        center/cover;
-    }
-
-    .tv-title {
-      margin-top: 90px;
-    }
-
-    .tv-title small {
-      color: #bbb;
-      font-size: 9px;
-    }
-
-    .tv-title h3 {
-      font-size: 27px;
-    }
-
-    /* =========================
-       APP EXPERIENCE
-    ========================== */
-
-    .experience-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    .experience-card {
-      min-height: 310px;
-      border: 1px solid var(--border);
-      border-radius: 25px;
-      padding: 30px;
-      background: var(--card);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .experience-card h3 {
-      font-size: 24px;
-      margin-bottom: 12px;
-    }
-
-    .experience-card p {
-      color: #777;
-      font-size: 13px;
-      line-height: 1.8;
-      max-width: 420px;
-    }
-
-    .mini-ui {
-      position: absolute;
-      right: -35px;
-      bottom: -65px;
-      width: 300px;
-      height: 190px;
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 22px 22px 0 0;
-      background: #0c0c0c;
-      padding: 20px;
-      transform: rotate(-7deg);
-    }
-
-    .mini-ui-row {
-      display: flex;
-      gap: 7px;
-    }
-
-    .mini-box {
-      height: 80px;
-      flex: 1;
-      border-radius: 9px;
-      background: linear-gradient(145deg, #282828, #101010);
-    }
-
-    /* =========================
-       DOWNLOAD CTA
-    ========================== */
-
-    .download-section {
-      padding: 110px 0 130px;
-    }
-
-    .download-box {
-      text-align: center;
-      padding: 80px 30px;
-      border-radius: 32px;
-      border: 1px solid var(--border);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(255,255,255,.1), transparent 50%),
-        rgba(255,255,255,.035);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .download-box h2 {
-      font-size: clamp(38px, 6vw, 66px);
-      letter-spacing: -3px;
-      margin-bottom: 15px;
-    }
-
-    .download-box p {
-      color: #777;
-      max-width: 560px;
-      margin: auto;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .download-actions {
-      margin-top: 28px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* =========================
-       FAQ
-    ========================== */
-
-    .faq {
-      max-width: 850px;
-      margin: auto;
-    }
-
-    .faq-item {
-      border-top: 1px solid var(--border);
-    }
-
-    .faq-item:last-child {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .faq-question {
-      width: 100%;
-      min-height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: transparent;
-      color: white;
-      border: 0;
-      cursor: pointer;
-      text-align: left;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .faq-icon {
-      color: #777;
-      font-size: 20px;
-      transition: .3s;
-    }
-
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: .35s ease;
-    }
-
-    .faq-answer p {
-      color: #777;
-      font-size: 13px;
-      line-height: 1.8;
-      padding: 0 30px 25px 0;
-    }
-
-    .faq-item.active .faq-answer {
-      max-height: 200px;
-    }
-
-    .faq-item.active .faq-icon {
-      transform: rotate(45deg);
-      color: white;
-    }
-
-    /* =========================
-       FOOTER
-    ========================== */
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 55px 0 30px;
-      background: #030303;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr .7fr .7fr;
-      gap: 40px;
-      padding-bottom: 45px;
-    }
-
-    .footer-brand p {
-      color: #666;
-      font-size: 12px;
-      line-height: 1.8;
-      max-width: 340px;
-      margin-top: 14px;
-    }
-
-    .footer-title {
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 15px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .footer-links a {
-      color: #666;
-      font-size: 12px;
-      transition: .2s;
-    }
-
-    .footer-links a:hover {
-      color: white;
-    }
-
-    .footer-bottom {
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      color: #4d4d4d;
-      font-size: 10px;
-    }
-
-    /* =========================
-       REVEAL
-    ========================== */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* =========================
-       MOBILE
-    ========================== */
-
-    @media (max-width: 900px) {
-      .hero {
-        min-height: auto;
-        padding-top: 150px;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 55px;
-      }
-
-      .hero-content {
-        text-align: center;
-      }
-
-      .hero-description {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-actions {
-        justify-content: center;
-      }
-
-      .hero-visual {
-        min-height: 550px;
-      }
-
-      .features-grid,
-      .content-showcase {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .devices-box {
-        grid-template-columns: 1fr;
-        gap: 50px;
-        padding: 45px 30px;
-      }
-
-      .devices-text {
-        text-align: center;
-      }
-
-      .devices-text p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .device-list {
-        justify-content: center;
-      }
-
-      .experience-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .footer-brand {
-        grid-column: 1 / -1;
-      }
-    }
-
-    @media (max-width: 650px) {
-      .container {
-        width: min(calc(100% - 28px), var(--max));
-      }
-
-      header {
-        padding: 10px 0;
-      }
-
-      .nav {
-        height: 57px;
-        border-radius: 18px;
-      }
-
-      .nav-links,
-      .nav-download {
-        display: none;
-      }
-
-      .menu-btn {
-        display: block;
-      }
-
-      .nav.mobile-open {
-        position: relative;
-      }
-
-      .nav.mobile-open .nav-links {
-        display: flex;
-        position: absolute;
-        top: 66px;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 8px;
-        border: 1px solid var(--border);
-        background: rgba(12,12,12,.96);
-        backdrop-filter: blur(20px);
-        border-radius: 18px;
-      }
-
-      .nav.mobile-open .nav-links a {
-        padding: 14px;
-        border-radius: 11px;
-      }
-
-      .nav.mobile-open .nav-links a:hover {
-        background: rgba(255,255,255,.06);
-      }
-
-      .hero {
-        padding-top: 125px;
-      }
-
-      .hero h1 {
-        font-size: 49px;
-        letter-spacing: -3px;
-      }
-
-      .hero-description {
-        font-size: 14px;
-      }
-
-      .hero-visual {
-        min-height: 500px;
-      }
-
-      .device {
-        width: 245px;
-        height: 485px;
-      }
-
-      .floating-card.one {
-        left: 0;
-        top: 80px;
-      }
-
-      .floating-card.two {
-        right: 0;
-        bottom: 55px;
-      }
-
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .stat {
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .stat:last-child {
-        border-bottom: 0;
-      }
-
-      .section {
-        padding: 80px 0;
-      }
-
-      .features-grid,
-      .content-showcase {
-        grid-template-columns: 1fr;
-      }
-
-      .content-card {
-        height: 330px;
-      }
-
-      .tv {
-        width: 310px;
-        height: 190px;
-      }
-
-      .devices {
-        padding: 80px 0;
-      }
-
-      .devices-box {
-        padding: 35px 20px;
-      }
-
-      .tv-title {
-        margin-top: 65px;
-      }
-
-      .tv-title h3 {
-        font-size: 21px;
-      }
-
-      .experience-card {
-        min-height: 270px;
-      }
-
-      .download-section {
-        padding: 80px 0 100px;
-      }
-
-      .download-box {
-        padding: 60px 20px;
-      }
-
-      .download-box h2 {
-        letter-spacing: -2px;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-brand {
-        grid-column: auto;
-      }
-
-      .footer-bottom {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://eliteplex.pages.dev/#website",
-        "url": "https://eliteplex.pages.dev/",
-        "name": "ElitePlex",
-        "description": "ElitePlex is a modern entertainment app for Android Mobile and Android TV.",
-        "inLanguage": "en-IN"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://eliteplex.pages.dev/#app",
-        "name": "ElitePlex",
-        "url": "https://eliteplex.pages.dev/",
-        "applicationCategory": "EntertainmentApplication",
-        "operatingSystem": "Android",
-        "image": "https://eliteplex.pages.dev/Home.png",
-        "screenshot": [
-          "https://eliteplex.pages.dev/Home.png",
-          "https://eliteplex.pages.dev/Movies.png",
-          "https://eliteplex.pages.dev/Series.png",
-          "https://eliteplex.pages.dev/LiveTV.png",
-          "https://eliteplex.pages.dev/Video_Player.png"
-        ]
-      }
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ElitePlex — Everything Entertainment, Reimagined</title>
+<meta name="description" content="ElitePlex for Android, Android TV and PC (via emulator): direct APK download, app previews, release history and community updates.">
+<meta name="claude:search" content="ElitePlex landing page for an Android and Android TV entertainment app. Neon ribbon hero, device mockups for mobile, laptop and TV, APK download steps, release timeline and a Telegram community card. Similar to a music or streaming app promo site.">
+<meta name="theme-color" content="#08090C">
+<meta property="og:title" content="ElitePlex — Everything Entertainment, Reimagined">
+<meta property="og:description" content="Download the ElitePlex APK, see it on mobile, laptop and TV, and follow release news.">
+<link rel="icon" href="data:image/webp;base64,UklGRrAHAABXRUJQVlA4IKQHAACwLACdASrAAMAAPm00lkgkIyKhJHJrCIANiWlu4W5xG+xA/x3an/ZOVzSJfXr9j+WPIzwAvx3+Yf5v8u/yM42IAH1T/4XGJ4gH5R8b7QA/Onqw/0//w/y/nl/Pf8h+0fwD/zH+0f9P+99nv9nfZBKsIGEDCBhAwIruuMVmvsEo1aash6R2+Jno6N/eSssY+SnG7btpYxYp5nW0GChhkRv2ohUNvc09OOE0uYA/8tsOgRAyAnqokS1XVf617u+t0UdgWqVnlUjmSh6BjXzSAe3HrR9vSs8+0Et6B8O8VF731wqv60jWwNGvh7jH8gCNChKMgpcAQ3318u7dJ1LjZz2ViEWCIp/322irfjxk7IsvwN/CMEGG1QyLcSmgXK9iOywfmJ9OBEsSlk7Q0fMB6tBCefmIgHxQp+kX7+8COArmxannXn3UP3MsU8xUTJaVnJsgIrY4g/e3YB380or4ZZ4QMJIQWGTDJhkwyYZMMaAA/v8l2BHZol5rHhJgh96eBquinQLR4xXiGBg1FHt2yo7gGckDkmlVvxW45uJiDWNIdo2kw6hguMY7Fz7Y4Ciz4Z9B+UltOP3OB0LtitsDWvnsSEj/5CHzrE32NCVGa4FMywc16X9qMVKqNWLKPjtfXM6yAPUtdY7hhyhgwziG2gsB29jFAFeBOgQgOww213+x96s8Gjo/6d8Fyi9htseWNPl7wUuAQekfLP6NMPObbtdWy7/uyyr+8V19BWO9yPzuui6Mh2BlFiCQDFolD8XWpu35Zim5jAGE4BTPL3N04yKlIwx6f7Pp00vtN39sH3CNbHdrwroQUyLuxpRduNKJB/63U/JvYD7KGwvuxetZhCYxO9emBc1Bgii1FrutmmBm7jzFgKxVrsbOjTc3c5z7l8UzAfmHu2COf5L5OIWm/77zduU+UXkPky0y0IW/rWbZyKzPO1yj8YFXpQlf2UBvW/2nJ3xcLNuAKMqrULGGmjXeBqNIhp3OU/WA6uIofTYSphIOIUSuSALlzsWU1j+l8E4UHm+XxXucQ7gayWQ5DGN4MQZpHfgVuTh75Y7DIua6Is4YTryh5kFTbaO1TshYV/PQ4RR/hllH/UCqsqH46npMsvTBbVp0oOzNDa3k9FVIxz4xu+2DIGX6RSzvRYp+rrcSLJeEnQ/6S7DoBcfEJuYSuf/4QipthyV4AvWo9wHA930a6G9+beLz22H54Ph49VUE+8PhnmdfaBOYOfI4/nS764lsdWnfoFK5wI5ErkbaOdyi0dWvV8wxWqT5VdnM247MhHO+XnYNlpbLctQk8+3qptg4HmsYue3K8CXJ3l0uPGk7cFv6cQpeiQhuH/vs9P+cL/duXci/3THJs//jz8uSc6T7AVAQ/uaBDjrPCfEvOv7k9lkHpWFstz0WfSi3uN9UyrgrXHw7ssnOFj+RvYsIk5qtuDecmOhHJNJ/dFxIeqBkfWmQQhHA1ZlV6DYQgLRo9osZQPKzZ8W7iZYRHYMUjWLE58C6Hk57y42/fOuPnEWwaXBfY+r7NA3WYMIVH0xmtBECvLhFf19qcUewla1GzFKzpMGFt4vmHMJ47cYA1oMcCZKfhQjuc5HIN1VehgzhAIuq908FRtvtp6WNEWj0emCZMvTqUREHariNO+b8X0YgJ2K/s5Rj+aKantTLj8mV3ps08mBxG12uHEWsk1ADY5PqrAbkNC7rjYrCsqEnBRuzZa1dojCaoz4/yMscpqEpSe59dWyo1QlVaplgL1/rjH3+JAXVQF6Eu9hUKh1JFiJZ8799F0Tr2rz2dIiCqMzIivQBK/k0LqfURyCEgAUhkRHVV4kW9ktO7keLH4nAqfIu8ahmBWVjRde1a1HZyAHSP7GfVzmEg58pbD5Z7ShUJD+b3pp6dzFMPpcNkOtzfvmdlDhh5uv+8bIC4jeDrvktx408paf/an0AsUMeBX+bmmoTgGkNjSL8qX6qNOXHA1TrXMEQiiVyFX9OUOW0key/gbmO2coKRAAEgMgMsOnDnBP3nWqTCFf+LgxIG2pR7k2bmDStrq+4Wq2xbacEu8c08vZiI0RZiEO/ch7vEU6daghEC0g/uvTl759RUqRFoA6Pl2CPSlzyb9aqp3fc+SHfRkC241jSlCDV/z7SuHLtmesf2O15PGN8U8ZfzNM27yBCeOAtCjRVICQJnvUnrv2UF4Xt4PXEn9tJPwBObwlSygNY0MEV0Zr1SUYUEzBrqRDWMyt4LqMSOXZEYoTfMLfkexwGVVMHwCpbgn1yA18sa2qimN0B137BuXd4/eudYnMnwepxurcixilyQSvcTLPF568fyk6nWfQ7IweXy0Btpp7WG1pT8sqIkifdthsmW31RcFuIQSqpfelff1AiGQBjcVdC2cG4mHttGicmcTbzV6UfQ5GxP98eMVmddDR0qjoivphHadgk8+H5ytMtydFqw4jV6/9X5lsX5LVCrPwkz8k/n/DKXa0jG6YX4Uc2Njrar52jmjOgcp/8cRGOL0MxCda4Q7HkK/ZTyOQJ+3eX+xF6h7fh0gUJU1NWybrqc2BMx3xKy88XJ72H9ccU+XW2nEARrLzmlMxgQTzcv5SelLsoJPHVs9LzJCPKyBAAAAAAAAA=">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090C;--ch:#121419;--pu:#8B5CF6;--bl:#42B9FF;--pk:#F43F9E;--y:#FFE933;--g:#34D399;--mu:#A1A1AA;--ln:rgba(255,255,255,.1);--h:'Space Grotesk',Sora,system-ui,sans-serif;--b:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:#fff;font:400 1rem/1.65 var(--b);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vw 50vh at 85% 10%,rgba(139,92,246,.22),transparent),radial-gradient(50vw 50vh at 0 60%,rgba(66,185,255,.1),transparent),radial-gradient(40vw 40vh at 60% 100%,rgba(244,63,158,.12),transparent)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.wrap{width:min(1280px,100% - 2.4rem);margin-inline:auto}
+h1,h2,h3,h4{font-family:var(--h);letter-spacing:-.045em;line-height:.95;font-weight:700}
+h2{font-size:clamp(2.3rem,6.4vw,5.6rem);max-width:14ch}
+p{color:var(--mu);max-width:60ch}
+.lab{font:500 .72rem var(--b);letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
+section{padding:0 0 clamp(4.5rem,10vw,8rem)}
+.sh{display:flex;align-items:center;gap:1rem;margin-bottom:1.6rem}
+.sh:before{content:"";width:34px;height:1px;background:var(--y)}
+.y{color:var(--y)}.neon{background:linear-gradient(95deg,var(--y),var(--pk) 45%,var(--pu) 75%,var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* nav */
+nav{position:fixed;inset:0 0 auto;padding-top:env(safe-area-inset-top,0px);z-index:50;transition:background .4s}
+nav.s{background:rgba(8,9,12,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:.7rem;font:700 1.05rem var(--h);letter-spacing:.2em;text-transform:uppercase}
+.logo{width:38px;height:38px;mix-blend-mode:screen;border-radius:10px}
+.links{display:flex;gap:2rem;align-items:center;font-size:.85rem;color:var(--mu)}
+.links a{transition:color .25s}.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.9rem 1.6rem;border-radius:99px;font:600 .88rem var(--b);border:1px solid var(--ln);background:0;color:#fff;cursor:pointer;transition:transform .3s,box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-3px)}
+.btn.p{background:var(--y);color:#000;border-color:var(--y);box-shadow:0 10px 40px -12px var(--y)}.btn.p:hover{box-shadow:0 16px 50px -8px var(--y)}
+.btn.g:hover{background:rgba(255,255,255,.08)}
+.btn.o{border-color:rgba(255,233,51,.6);padding:.6rem 1.3rem}.btn.o:hover{background:rgba(255,233,51,.1)}
+#burger{display:none;background:0;border:1px solid var(--ln);color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.2rem}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);background:var(--ch);z-index:60;padding:5rem 2rem;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:1.3rem;font:700 1.7rem var(--h)}
+#drawer.o{transform:none}
+#close{position:absolute;top:1rem;right:1rem;background:0;border:0;color:#fff;font-size:2rem;cursor:pointer}
+@media(max-width:900px){.links{display:none}#burger{display:block}}
+/* hero */
+.hero{position:relative;min-height:100svh;padding:8.5rem 0 3rem;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+#rib{position:absolute;right:-12%;top:50%;width:min(1000px,100vw);transform:translateY(-52%);pointer-events:none;opacity:.95}
+.hero .wrap{position:relative}
+h1{font-size:clamp(2.7rem,8.2vw,8.6rem);line-height:.9;letter-spacing:-.06em;margin:1.4rem 0 1.6rem}
+h1 span{display:block}
+.side{position:absolute;right:0;top:3rem;border-left:1px solid var(--ln);padding-left:1rem;display:flex;flex-direction:column;gap:.5rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.pb{position:relative;margin-top:3.5rem;display:flex;align-items:center;gap:1.4rem;padding:.9rem 1.2rem;border-radius:26px;background:rgba(18,20,25,.6);backdrop-filter:blur(18px);border:1px solid var(--ln)}
+.pb .th{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--pu),var(--pk));display:grid;place-items:center;flex:none}.pb .th img{width:40px;mix-blend-mode:screen}
+.pb b{display:block;font:600 .95rem var(--b)}.pb small{color:var(--mu);font-size:.72rem;letter-spacing:.18em;margin-top:.2rem;display:inline-block}
+.pb .go{width:58px;height:58px;border-radius:50%;border:2px solid var(--y);display:grid;place-items:center;color:var(--y);font-size:1.3rem;flex:none;transition:background .3s,color .3s}.pb .go:hover{background:var(--y);color:#000}
+.wv{flex:1;display:flex;align-items:center;gap:3px;height:44px;min-width:0;overflow:hidden}
+.wv i{flex:1;max-width:4px;border-radius:3px;background:var(--y);animation:wv 1.2s ease-in-out infinite;transform-origin:center}
+@keyframes wv{50%{transform:scaleY(.3)}}
+.pb .sp{margin-left:auto}
+@media(max-width:800px){.wv,.side{display:none}.pb{flex-wrap:wrap}#rib{opacity:.5;right:-40%;top:42%}}
+/* marquee */
+.mq{border-block:1px solid var(--ln);overflow:hidden;padding:1.1rem 0;margin-bottom:clamp(4.5rem,10vw,8rem)}
+.mq div{display:flex;width:max-content;animation:mq 30s linear infinite}
+.mq span{font:700 clamp(1.6rem,4.5vw,3.4rem) var(--h);letter-spacing:-.03em;padding-right:1.6rem;white-space:nowrap;-webkit-text-stroke:1px rgba(255,255,255,.5);color:transparent}
+.mq span:nth-child(3n){color:var(--y);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* about */
+.ab{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start}
+.ab p+p{margin-top:1rem}
+.stats{display:grid;gap:1rem}
+.stats div{padding:1.4rem 1.6rem;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid var(--ln)}
+.stats b{display:block;font:700 2.6rem var(--h);letter-spacing:-.05em}
+@media(max-width:800px){.ab{grid-template-columns:1fr}}
+/* features */
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.card{padding:1.5rem;min-height:290px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid var(--ln);display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s,border-color .4s,box-shadow .4s}
+.card:hover{transform:translateY(-6px);border-color:var(--pk);box-shadow:0 24px 70px -30px var(--pk)}
+.card:nth-child(1),.card:nth-child(6){grid-column:span 2;background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(255,255,255,.03))}
+.card h3{font-size:1.4rem;letter-spacing:-.03em;margin-bottom:.5rem}.card p{font-size:.92rem}
+.ico{height:90px;margin-bottom:1rem}
+.ico svg{height:100%;stroke:url(#gr);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1000px){.fg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.fg{grid-template-columns:1fr}.card:nth-child(n){grid-column:auto}}
+/* devices */
+.dv{position:relative;height:clamp(300px,50vw,640px);margin:3rem 0 2rem}
+.dv:before{content:"";position:absolute;inset:10% 5% 0;background:radial-gradient(closest-side,rgba(139,92,246,.45),transparent);filter:blur(30px)}
+.fr{position:absolute;border:5px solid #20232d;background:#07080d;overflow:hidden;box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 0 1px var(--ln)}
+.tvd{left:0;top:0;width:66%;aspect-ratio:16/9;border-radius:14px}
+.tvs{position:absolute;left:24%;top:calc(66vw*.5625*.0 + 0px)}
+.lap{left:20%;bottom:0;width:50%;aspect-ratio:16/10;border-radius:12px 12px 0 0}
+.lb{position:absolute;left:17%;bottom:-10px;width:56%;height:10px;background:linear-gradient(#2c303c,#14161c);border-radius:0 0 14px 14px}
+.phd{right:3%;bottom:0;width:17%;aspect-ratio:9/19;border-radius:clamp(14px,2.4vw,30px)}
+.tag{position:absolute;padding:.3rem .8rem;border-radius:99px;background:rgba(8,9,12,.8);border:1px solid var(--ln);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;z-index:3}
+.u{height:100%;display:flex;flex-direction:column;gap:5%;padding:4%}
+.u .hd{display:flex;align-items:center;gap:3%;height:9%}.u .hd img{height:100%;aspect-ratio:1;mix-blend-mode:screen}.u .hd i{height:35%;width:11%;border-radius:9px;background:rgba(255,255,255,.18)}.u .hd i:nth-child(2){background:var(--pu)}
+.u .bn{flex:1.5;border-radius:10px;background:radial-gradient(circle at 75% 25%,rgba(66,185,255,.6),transparent 55%),linear-gradient(150deg,#4c2d9e,#2a1240 60%,#15131f);display:flex;align-items:flex-end;padding:4%}
+.u .bn u{height:12%;min-height:5px;width:22%;border-radius:99px;background:var(--y)}
+.u .rw{flex:1;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:3%}
+.u .rw .t{border-radius:8px}
+.u.m .rw{--n:2}.u.m .pn{padding:3px}.u.m .pn u{width:8px;height:8px;margin:0 5px;border-width:1px}.u.m .pn b{padding:3px 7px;font-size:7px}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.dg div{padding:1.4rem;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid var(--ln)}
+.dg h3{font-size:1.5rem;margin-bottom:.4rem}.dg p{font-size:.9rem}
+@media(max-width:800px){.dg{grid-template-columns:1fr}.tag{display:none}}
+/* previews */
+.sc{display:flex;gap:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem 0 1.5rem}
+.sc figure{flex:none;scroll-snap-align:start;width:232px}.sc figure.w{width:min(540px,86vw)}
+.sc figcaption{margin-top:.8rem}
+.ph{aspect-ratio:9/19;border:5px solid #20232d;border-radius:30px;background:#0a0b12;padding:12px 10px;display:flex;flex-direction:column;gap:8px;overflow:hidden;font-size:11px;font-weight:700}
+.top{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:99px;background:rgba(255,255,255,.07)}.top img{width:20px;height:20px;mix-blend-mode:screen}
+.ht{flex:1;border-radius:14px;background:radial-gradient(circle at 70% 20%,rgba(66,185,255,.6),transparent 55%),linear-gradient(160deg,#4c2d9e,#15131f);padding:10px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.ht em{font-style:normal;align-self:flex-start;border:1px solid var(--pk);color:var(--pk);border-radius:6px;padding:1px 6px;font-size:9px}
+.ht u{display:block;height:22px;border-radius:99px;background:var(--y)}
+.sc h4{font-size:12px;letter-spacing:-.01em}
+.dots{display:flex;gap:6px}.dots u{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--pu),var(--bl))}.dots u:nth-child(2){background:linear-gradient(135deg,var(--pk),var(--y))}.dots u:nth-child(3){background:linear-gradient(135deg,var(--g),var(--bl))}.dots u:nth-child(4){background:linear-gradient(135deg,var(--y),var(--g))}
+.g2{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:7px;min-height:0}
+.t{border-radius:12px;position:relative;background:linear-gradient(160deg,#3b2a78,#14121d)}
+.t:nth-child(4n+2){background:linear-gradient(160deg,#0f5d86,#10141c)}.t:nth-child(4n+3){background:linear-gradient(160deg,#7a2a5c,#14121d)}.t:nth-child(4n){background:linear-gradient(160deg,#1c6b55,#10141c)}
+.t:after{content:"";position:absolute;left:8%;bottom:8%;width:55%;height:6px;border-radius:9px;background:rgba(255,255,255,.35)}
+.t s{position:absolute;right:6px;top:6px;padding:0 5px;border-radius:5px;background:rgba(0,0,0,.6);text-decoration:none;font-size:9px;color:var(--y)}
+.chips{display:flex;gap:5px}.chips u{height:16px;width:34px;border-radius:99px;background:rgba(255,255,255,.1)}.chips u:first-child{background:var(--pu)}
+.lc{border:1px solid var(--ln);border-radius:8px;background:#121419;padding:6px;display:flex;flex-direction:column;gap:5px}.lc u{flex:1;border-radius:5px;background:#07080c}.lc i{height:5px;width:60%;border-radius:9px;background:rgba(255,255,255,.35)}
+.live{display:flex;align-items:center;gap:6px}.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#e50914}
+.pn{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:5px;border-radius:99px;background:rgba(255,255,255,.1)}
+.pn u{width:14px;height:14px;margin:0 8px;border-radius:4px;border:2px solid rgba(255,255,255,.5)}.pn b{padding:6px 10px;border-radius:99px;background:var(--pu);font-size:10px}
+.pl{aspect-ratio:2.2/1;border:5px solid #20232d;border-radius:18px;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 40%,#1f4d3d,transparent 60%),linear-gradient(120deg,#1a1630,#0c0e12)}
+.pl .a{position:absolute;left:12px;top:10px;display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700}.pl .a u{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.15)}
+.pl .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:28px;font-size:11px}.pl .c b{width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:16px}
+.pl .s{position:absolute;left:14px;right:14px;bottom:30px;height:3px;background:rgba(255,255,255,.3)}.pl .s:after{content:"";display:block;width:70%;height:100%;background:var(--y)}
+.pl .tm{position:absolute;left:14px;bottom:8px;font-size:10px}
+.note{margin-top:.6rem;font-size:.82rem}
+/* get app */
+.tabs{display:flex;flex-wrap:wrap;gap:.7rem;margin:2rem 0}
+.tabs button{padding:.9rem 1.8rem;border-radius:99px;border:1px solid var(--ln);background:0;color:#fff;font:600 .88rem var(--b);cursor:pointer;transition:background .3s}
+.tabs button[aria-selected=true]{background:var(--y);color:#000;border-color:var(--y)}
+.gp{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;border-radius:32px;padding:clamp(1.4rem,4vw,3rem);background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(18,20,25,.8));border:1px solid var(--ln)}
+.gp h3{font-size:clamp(1.8rem,4vw,3rem);margin:.6rem 0 1rem}
+.gp ol{list-style:none;padding:0;counter-reset:s}
+.gp li{counter-increment:s;display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--ln);color:var(--mu)}
+.gp li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--y);color:#000;font:700 .8rem var(--b);display:grid;place-items:center}
+@media(max-width:800px){.gp{grid-template-columns:1fr}}
+/* timeline */
+.ev{display:grid;grid-template-columns:minmax(150px,280px) 1fr;gap:1.5rem;padding:1.6rem 0;border-top:1px solid var(--ln)}
+.ev:last-of-type{border-bottom:1px solid var(--ln)}
+.ev h3{font-size:1.6rem;letter-spacing:-.03em}
+.ev ul{list-style:none;padding:0;color:var(--mu)}.ev li{padding:.25rem 0}
+@media(max-width:700px){.ev{grid-template-columns:1fr;gap:.5rem}}
+.up{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;padding:clamp(1.4rem,4vw,3rem);border-radius:32px;background:linear-gradient(135deg,rgba(244,63,158,.2),rgba(139,92,246,.2) 50%,rgba(18,20,25,.9));border:1px solid rgba(139,92,246,.4);box-shadow:0 40px 120px -60px var(--pu)}
+.up h3{font-size:clamp(2.4rem,6vw,5rem);margin:1rem 0}
+.up ul{list-style:none;padding:0}.up li{padding:.65rem 0;border-bottom:1px solid var(--ln);color:var(--mu)}
+@media(max-width:800px){.up{grid-template-columns:1fr}}
+/* community */
+.tg{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:clamp(1.4rem,4vw,2.6rem);border-radius:28px;background:var(--ch);border:1px solid var(--ln);margin:2.5rem 0 3rem;transition:border-color .3s,transform .3s,box-shadow .3s}
+.tg:hover{transform:translateY(-4px);border-color:var(--bl);box-shadow:0 30px 80px -40px var(--bl)}
+.tg b{display:block;font:700 clamp(1.6rem,4vw,3rem) var(--h);letter-spacing:-.04em}
+.party{position:relative;overflow:hidden;border-radius:36px;padding:clamp(3rem,8vw,6.5rem) 1.5rem;text-align:center;background:radial-gradient(circle at 15% 15%,rgba(244,63,158,.4),transparent 50%),radial-gradient(circle at 85% 85%,rgba(66,185,255,.35),transparent 50%),linear-gradient(135deg,#1a1033,#0d0b1a);border:1px solid rgba(255,233,51,.35);box-shadow:0 40px 120px -60px var(--pk)}
+.pcn{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.1rem}.pcn h3{font-size:clamp(2.8rem,9vw,7rem)}.pcn p{margin-inline:auto}
+#sf i{position:absolute;font-style:normal;animation:tw 2.4s ease-in-out infinite;opacity:.2}
+.btn.big{padding:1.2rem 2.8rem;font-size:1.05rem;animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 14px rgba(255,233,51,.12),0 16px 60px -4px var(--y)}}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(40deg)}}
+.ee{position:relative;display:inline-block;color:var(--y)!important;font-weight:600;padding:0 .3rem;text-shadow:0 0 14px rgba(255,233,51,.6)}
+.ee i{position:absolute;font-style:normal;font-size:.85rem;animation:tw 1.8s ease-in-out infinite}
+.ee i:nth-child(1){left:-14px;top:-8px}.ee i:nth-child(2){right:-12px;top:-10px;font-size:.6rem;animation-delay:.4s}.ee i:nth-child(3){left:32%;bottom:-12px;font-size:.6rem;animation-delay:.9s}.ee i:nth-child(4){right:24%;top:-12px;animation-delay:1.3s}
+#cfx{position:fixed;inset:0;z-index:90;pointer-events:none}
+#pop{position:fixed;left:1.2rem;bottom:1.2rem;z-index:80;width:min(340px,calc(100% - 5.6rem));padding:1.3rem;border-radius:24px;background:linear-gradient(135deg,#2a1450,#14101f);border:1px solid rgba(255,233,51,.5);box-shadow:0 30px 80px -20px rgba(244,63,158,.6);display:flex;flex-direction:column;gap:.6rem;animation:pu .6s cubic-bezier(.2,.9,.3,1.3)}
+#pop[hidden]{display:none}#pop h4{font-size:1.4rem}#pop .btn{align-self:flex-start;margin-top:.4rem}
+#pc{position:absolute;top:.5rem;right:.8rem;background:0;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+@keyframes pu{from{transform:translateY(40px) scale(.9);opacity:0}}
+/* faq */
+details{border-top:1px solid var(--ln);padding:1.2rem 0}details:last-of-type{border-bottom:1px solid var(--ln)}
+summary{cursor:pointer;font:700 1.25rem var(--h);letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--y);font-size:1.5rem;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:.8rem}
+/* legal / footer */
+.lg3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+.lg3 div{padding:1.4rem;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid var(--ln)}.lg3 h3{font-size:1.3rem;margin-bottom:.6rem}.lg3 p{font-size:.92rem}
+@media(max-width:800px){.lg3{grid-template-columns:1fr}}
+footer{padding:4rem 0 2rem;overflow:hidden;border-top:1px solid var(--ln)}
+.big{font:700 clamp(3.4rem,17.5vw,17rem) var(--h);letter-spacing:-.07em;line-height:.85;text-transform:uppercase;margin:2rem 0}
+.fl{display:flex;flex-wrap:wrap;gap:.8rem 2rem;font-size:.85rem;color:var(--mu)}.fl a:hover{color:#fff}
+.copy{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--ln)}
+#top{position:fixed;right:1.2rem;bottom:1.2rem;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);background:rgba(18,20,25,.92);color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;font-size:1.2rem}
+#top.v{opacity:1;pointer-events:auto}#top:hover{transform:translateY(-4px)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
-
 <body>
-
-  <!-- =========================
-       HEADER
-  ========================== -->
-
-  <header id="header">
-    <div class="container">
-      <nav class="nav" id="nav">
-
-        <a href="#" class="brand">
-          <img
-            class="brand-logo"
-            src="https://i.postimg.cc/YCPSJLVG/1000131497.png"
-            alt="ElitePlex"
-          />
-          <div class="brand-name">
-            Elite<span>Plex</span>
-          </div>
-        </a>
-
-        <div class="nav-links">
-          <a href="#features">Features</a>
-          <a href="#content">Content</a>
-        <a href="#screenshots">Screenshots</a>
-          <a href="#devices">Devices</a>
-          <a href="#faq">FAQ</a>
-        </div>
-
-        <a href="#download" class="nav-download">
-          Download
-        </a>
-
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
-
-      </nav>
-    </div>
-  </header>
-
-
-  <!-- =========================
-       HERO
-  ========================== -->
-
-  <main>
-
-    <section class="hero">
-
-      <div class="container">
-
-        <div class="hero-grid">
-
-          <div class="hero-content reveal">
-
-            <div class="eyebrow">
-              <span class="eyebrow-dot"></span>
-              THE NEXT ENTERTAINMENT EXPERIENCE
-            </div>
-
-            <h1>
-              Entertainment,
-              <span>redefined.</span>
-            </h1>
-
-            <p class="hero-description">
-              Discover movies, TV shows and live entertainment in one
-              beautiful streaming experience designed for your phone
-              and Android TV.
-            </p>
-
-            <div class="hero-actions">
-
-              <a
-                href="#download"
-                class="btn btn-primary"
-              >
-                Get ElitePlex
-                <span>→</span>
-              </a>
-
-              <a
-                href="#features"
-                class="btn btn-secondary"
-              >
-                Explore Features
-              </a>
-
-            </div>
-
-            <p class="hero-note">
-              Available for Android Mobile & Android TV
-            </p>
-
-          </div>
-
-
-          <div class="hero-visual reveal">
-            <div class="glow"></div>
-            <div class="floating-card one">
-              <strong>Movies & Shows</strong>
-              <span>One place. Easy discovery.</span>
-            </div>
-            <div class="floating-card two">
-              <strong>Android TV Ready</strong>
-              <span>Built for the big screen.</span>
-            </div>
-            <div class="logo-frame" aria-label="ElitePlex app logo">
-              <img
-                class="app-logo"
-                src="https://i.postimg.cc/YCPSJLVG/1000131497.png"
-                alt="ElitePlex app logo"
-              />
-              <div class="logo-name">ElitePlex</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- =========================
-         STATS
-    ========================== -->
-
-    <section class="stats">
-      <div class="container">
-
-        <div class="stats-grid reveal">
-
-          <div class="stat">
-            <h3>Movies</h3>
-            <p>Discover your next favourite</p>
-          </div>
-
-          <div class="stat">
-            <h3>TV Shows</h3>
-            <p>Follow stories you love</p>
-          </div>
-
-          <div class="stat">
-            <h3>Live TV</h3>
-            <p>Entertainment in real time</p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- =========================
-         FEATURES
-    ========================== -->
-
-    <section class="section" id="features">
-
-      <div class="container">
-
-        <div class="section-heading reveal">
-
-          <div class="section-label">
-            Why ElitePlex
-          </div>
-
-          <h2>
-            Everything you need.
-            Nothing unnecessary.
-          </h2>
-
-          <p>
-            A clean, fast and modern entertainment experience
-            focused on making discovery and playback simple.
-          </p>
-
-        </div>
-
-
-        <div class="features-grid">
-
-          <article class="feature-card reveal">
-            <div class="feature-number">01</div>
-            <h3>Movies</h3>
-            <p>
-              Explore a wide range of movies with a simple
-              and cinematic browsing experience.
-            </p>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-number">02</div>
-            <h3>TV Shows</h3>
-            <p>
-              Keep up with your favourite series and easily
-              continue watching where you left off.
-            </p>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-number">03</div>
-            <h3>Live TV</h3>
-            <p>
-              Jump into live entertainment with an interface
-              built for quick channel discovery.
-            </p>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-number">04</div>
-            <h3>Smart Player</h3>
-            <p>
-              Enjoy a modern playback experience with
-              intuitive controls and smooth navigation.
-            </p>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-number">05</div>
-            <h3>Multiple Languages</h3>
-            <p>
-              Discover entertainment across different languages
-              and content categories.
-            </p>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-number">06</div>
-            <h3>TV Optimized</h3>
-            <p>
-              Designed to work naturally with remote controls,
-              large displays and Android TV.
-            </p>
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================
-         CONTENT
-    ========================== -->
-
-    <section class="section" id="content">
-
-      <div class="container">
-
-        <div class="section-heading reveal">
-
-          <div class="section-label">
-            Explore
-          </div>
-
-          <h2>
-            One app.
-            Multiple ways to watch.
-          </h2>
-
-          <p>
-            Move between movies, series and live entertainment
-            without leaving the ElitePlex experience.
-          </p>
-
-        </div>
-
-
-        <div class="content-showcase">
-
-          <div class="content-card reveal">
-            <div class="content-info">
-              <span>Entertainment</span>
-              <h3>Movies</h3>
-            </div>
-          </div>
-
-          <div class="content-card reveal">
-            <div class="content-info">
-              <span>Series</span>
-              <h3>TV Shows</h3>
-            </div>
-          </div>
-
-          <div class="content-card reveal">
-            <div class="content-info">
-              <span>Live</span>
-              <h3>Live TV</h3>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================
-         APP SCREENSHOTS
-    ========================== -->
-
-    <section class="section" id="screenshots">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div class="section-label">App Screenshots</div>
-          <h2>Explore the ElitePlex interface.</h2>
-          <p>Real ElitePlex screens across Home, Movies, Series, Live TV and Video Player.</p>
-        </div>
-
-        <div class="screenshot-grid">
-
-          <article class="screenshot-card reveal">
-            <img src="https://eliteplex.pages.dev/Home.png" alt="ElitePlex Home screen" loading="lazy">
-            <div class="screenshot-label">
-              <span class="screenshot-number">01</span>
-              <strong>Home</strong>
-            </div>
-          </article>
-
-          <article class="screenshot-card reveal">
-            <img src="https://eliteplex.pages.dev/Movies.png" alt="ElitePlex Movies screen" loading="lazy">
-            <div class="screenshot-label">
-              <span class="screenshot-number">02</span>
-              <strong>Movies</strong>
-            </div>
-          </article>
-
-          <article class="screenshot-card reveal">
-            <img src="https://eliteplex.pages.dev/Series.png" alt="ElitePlex Series screen" loading="lazy">
-            <div class="screenshot-label">
-              <span class="screenshot-number">03</span>
-              <strong>Series</strong>
-            </div>
-          </article>
-
-          <article class="screenshot-card reveal">
-            <img src="https://eliteplex.pages.dev/LiveTV.png" alt="ElitePlex Live TV screen" loading="lazy">
-            <div class="screenshot-label">
-              <span class="screenshot-number">04</span>
-              <strong>Live TV</strong>
-            </div>
-          </article>
-
-          <article class="screenshot-card reveal">
-            <img src="https://eliteplex.pages.dev/Video_Player.png" alt="ElitePlex Video Player screen" loading="lazy">
-            <div class="screenshot-label">
-              <span class="screenshot-number">05</span>
-              <strong>Video Player</strong>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- =========================
-         DEVICES
-    ========================== -->
-
-    <section class="devices" id="devices">
-
-      <div class="container">
-
-        <div class="devices-box reveal">
-
-          <div class="devices-text">
-
-            <div class="section-label">
-              Wherever you watch
-            </div>
-
-            <h2>
-              Small screen.
-              Big screen.
-            </h2>
-
-            <p>
-              ElitePlex is designed for modern Android devices,
-              giving you a consistent experience whether you're
-              watching on your phone or sitting in front of your TV.
-            </p>
-
-            <div class="device-list">
-              <span class="device-tag">Android Mobile</span>
-              <span class="device-tag">Android TV</span>
-              <span class="device-tag">Remote Friendly</span>
-              <span class="device-tag">Responsive UI</span>
-            </div>
-
-            <a
-              href="#download"
-              class="btn btn-primary"
-            >
-              Download ElitePlex →
-            </a>
-
-          </div>
-
-
-          <div class="tv-illustration">
-
-            <div class="tv">
-
-              <div class="tv-screen">
-
-                <div class="tv-title">
-                  <small>WELCOME TO</small>
-                  <h3>ElitePlex</h3>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================
-         EXPERIENCE
-    ========================== -->
-
-    <section class="section">
-
-      <div class="container">
-
-        <div class="section-heading reveal">
-
-          <div class="section-label">
-            Built for entertainment
-          </div>
-
-          <h2>
-            A cleaner way to watch.
-          </h2>
-
-          <p>
-            Every part of ElitePlex is designed around discovery,
-            playback and simple navigation.
-          </p>
-
-        </div>
-
-
-        <div class="experience-grid">
-
-          <div class="experience-card reveal">
-
-            <h3>Premium Interface</h3>
-
-            <p>
-              A cinematic dark interface with focused layouts,
-              smooth transitions and content-first design.
-            </p>
-
-            <div class="mini-ui">
-              <div class="mini-ui-row">
-                <div class="mini-box"></div>
-                <div class="mini-box"></div>
-                <div class="mini-box"></div>
-              </div>
-            </div>
-
-          </div>
-
-
-          <div class="experience-card reveal">
-
-            <h3>Made for the Big Screen</h3>
-
-            <p>
-              Navigate naturally with an Android TV remote
-              and enjoy an interface designed for larger displays.
-            </p>
-
-            <div class="mini-ui">
-              <div class="mini-ui-row">
-                <div class="mini-box"></div>
-                <div class="mini-box"></div>
-                <div class="mini-box"></div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================
-         DOWNLOAD
-    ========================== -->
-
-    <section class="download-section" id="download">
-
-      <div class="container">
-
-        <div class="download-box reveal">
-
-          <div class="section-label">
-            Get Started
-          </div>
-
-          <h2>
-            Ready to enter
-            ElitePlex?
-          </h2>
-
-          <p>
-            Get the latest ElitePlex experience for Android
-            and start exploring your entertainment universe.
-          </p>
-
-          <div class="download-actions">
-
-            <a
-              id="downloadBtn"
-              href="#"
-              class="btn btn-primary"
-            >
-              Download for Android
-              <span>↓</span>
-            </a>
-
-            <a
-              id="telegramBtn"
-              href="#"
-              target="_blank"
-              rel="noopener"
-              class="btn btn-secondary"
-            >
-              Join Telegram
-              <span>→</span>
-            </a>
-
-          </div>
-
-          <p class="hero-note" style="margin-top:18px;">
-            Android Mobile & Android TV
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================
-         FAQ
-    ========================== -->
-
-    <section class="section" id="faq">
-
-      <div class="container">
-
-        <div class="section-heading reveal">
-
-          <div class="section-label">
-            FAQ
-          </div>
-
-          <h2>
-            Questions?
-          </h2>
-
-          <p>
-            A few things you might want to know about ElitePlex.
-          </p>
-
-        </div>
-
-
-        <div class="faq">
-
-          <div class="faq-item reveal">
-
-            <button class="faq-question">
-              What is ElitePlex?
-              <span class="faq-icon">+</span>
-            </button>
-
-            <div class="faq-answer">
-              <p>
-                ElitePlex is an entertainment application focused
-                on movies, TV shows and live TV with support for
-                Android Mobile and Android TV.
-              </p>
-            </div>
-
-          </div>
-
-
-          <div class="faq-item reveal">
-
-            <button class="faq-question">
-              Which devices are supported?
-              <span class="faq-icon">+</span>
-            </button>
-
-            <div class="faq-answer">
-              <p>
-                ElitePlex is designed for Android phones and
-                Android TV devices. The interface adapts to
-                different screen sizes.
-              </p>
-            </div>
-
-          </div>
-
-
-          <div class="faq-item reveal">
-
-            <button class="faq-question">
-              Does ElitePlex support Android TV?
-              <span class="faq-icon">+</span>
-            </button>
-
-            <div class="faq-answer">
-              <p>
-                Yes. ElitePlex includes a TV-friendly interface
-                designed for larger screens and remote navigation.
-              </p>
-            </div>
-
-          </div>
-
-
-          <div class="faq-item reveal">
-
-            <button class="faq-question">
-              Where can I get the latest version?
-              <span class="faq-icon">+</span>
-            </button>
-
-            <div class="faq-answer">
-              <p>
-                Use the official download button on this page or
-                follow the official ElitePlex community channel
-                for the latest release information.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- =========================
-       FOOTER
-  ========================== -->
-
-  <footer>
-
-    <div class="container">
-
-      <div class="footer-grid">
-
-        <div class="footer-brand">
-
-          <a href="#" class="brand">
-
-            <img
-              class="brand-logo"
-              src="https://i.postimg.cc/YCPSJLVG/1000131497.png"
-              alt="ElitePlex"
-            />
-
-            <div class="brand-name">
-              Elite<span>Plex</span>
-            </div>
-
-          </a>
-
-          <p>
-            A modern entertainment experience built for
-            Android Mobile and Android TV.
-          </p>
-
-        </div>
-
-
-        <div>
-
-          <div class="footer-title">
-            Explore
-          </div>
-
-          <div class="footer-links">
-            <a href="#features">Features</a>
-            <a href="#content">Content</a>
-            <a href="#devices">Devices</a>
-            <a href="#faq">FAQ</a>
-          </div>
-
-        </div>
-
-
-        <div>
-
-          <div class="footer-title">
-            Community
-          </div>
-
-          <div class="footer-links">
-
-            <a
-              id="footerTelegram"
-              href="#"
-              target="_blank"
-              rel="noopener"
-            >
-              Telegram
-            </a>
-
-            <a href="#download">
-              Download
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <div class="footer-bottom">
-
-        <span>
-          © <span id="year"></span> ElitePlex. All rights reserved.
-        </span>
-
-        <span>
-          Built for entertainment.
-        </span>
-
-      </div>
-
-    </div>
-
-  </footer>
-
-
-  <!-- =========================
-       JAVASCRIPT
-  ========================== -->
-
-  <script>
-
-    /*
-      ==========================================
-      ELITEPLEX CONFIG
-      ==========================================
-
-      Yahan sirf apne actual links change karo.
-    */
-
-    const CONFIG = {
-
-      // Actual APK download link yahan paste karo
-      downloadUrl: "https://ultrastr-d6041ed76245.herokuapp.com/dl/259183/ElitePlex.apk?code=65fa41447d8380477e97d382-7191031202",
-
-      // Official Telegram
-      telegramUrl: "https://t.me/ElitePlex"
-
-    };
-
-
-    /* =========================
-       APPLY CONFIG
-    ========================== */
-
-    const downloadBtn = document.getElementById("downloadBtn");
-    const telegramBtn = document.getElementById("telegramBtn");
-    const footerTelegram = document.getElementById("footerTelegram");
-
-    if (downloadBtn) {
-      downloadBtn.href = CONFIG.downloadUrl;
-    }
-
-    if (telegramBtn) {
-      telegramBtn.href = CONFIG.telegramUrl;
-    }
-
-    if (footerTelegram) {
-      footerTelegram.href = CONFIG.telegramUrl;
-    }
-
-
-    /* =========================
-       HEADER SCROLL
-    ========================== */
-
-    const header = document.getElementById("header");
-
-    window.addEventListener("scroll", () => {
-
-      if (window.scrollY > 30) {
-        header.classList.add("scrolled");
-      } else {
-        header.classList.remove("scrolled");
-      }
-
-    }, { passive: true });
-
-
-    /* =========================
-       MOBILE MENU
-    ========================== */
-
-    const menuBtn = document.getElementById("menuBtn");
-    const nav = document.getElementById("nav");
-
-    menuBtn.addEventListener("click", () => {
-
-      nav.classList.toggle("mobile-open");
-
-      menuBtn.textContent =
-        nav.classList.contains("mobile-open")
-          ? "×"
-          : "☰";
-
-    });
-
-
-    document.querySelectorAll(".nav-links a").forEach(link => {
-
-      link.addEventListener("click", () => {
-
-        nav.classList.remove("mobile-open");
-        menuBtn.textContent = "☰";
-
-      });
-
-    });
-
-
-    /* =========================
-       FAQ
-    ========================== */
-
-    document.querySelectorAll(".faq-question").forEach(button => {
-
-      button.addEventListener("click", () => {
-
-        const item = button.parentElement;
-
-        document.querySelectorAll(".faq-item").forEach(other => {
-
-          if (other !== item) {
-            other.classList.remove("active");
-          }
-
-        });
-
-        item.classList.toggle("active");
-
-      });
-
-    });
-
-
-    /* =========================
-       SCROLL REVEAL
-    ========================== */
-
-    const revealObserver = new IntersectionObserver(
-      entries => {
-
-        entries.forEach(entry => {
-
-          if (entry.isIntersecting) {
-
-            entry.target.classList.add("visible");
-
-            revealObserver.unobserve(entry.target);
-
-          }
-
-        });
-
-      },
-      {
-        threshold: 0.12
-      }
-    );
-
-
-    document.querySelectorAll(".reveal").forEach(element => {
-      revealObserver.observe(element);
-    });
-
-
-    /* =========================
-       CURRENT YEAR
-    ========================== */
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-
-
-    /* =========================
-       CLOSE MOBILE MENU ON OUTSIDE
-    ========================== */
-
-    document.addEventListener("click", event => {
-
-      if (
-        nav.classList.contains("mobile-open") &&
-        !nav.contains(event.target)
-      ) {
-
-        nav.classList.remove("mobile-open");
-        menuBtn.textContent = "☰";
-
-      }
-
-    });
-
-
-    /* =========================
-       PREVENT EMPTY DOWNLOAD
-    ========================== */
-
-    downloadBtn.addEventListener("click", event => {
-
-      if (!CONFIG.downloadUrl || CONFIG.downloadUrl === "#") {
-
-        event.preventDefault();
-
-        alert(
-          "Download link abhi configure nahi kiya gaya hai. CONFIG section me apna APK link add karein."
-        );
-
-      }
-
-    });
-
-  </script>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE933"/><stop offset=".5" stop-color="#F43F9E"/><stop offset="1" stop-color="#42B9FF"/></linearGradient></defs></svg>
+<nav id="nav"><div class="wrap">
+<a class="brand" href="#home" aria-label="ElitePlex home"><img class="logo" data-l alt="" width="38" height="38">ElitePlex</a>
+<div class="links"><a href="#home">Home</a><a href="#features">Features</a><a href="#devices">Devices</a><a href="#timeline">What’s New</a><a href="#about">About</a><a href="#community">Telegram</a><a class="btn o" href="#get">Download →</a></div>
+<button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+</div></nav>
+<div id="drawer" aria-hidden="true"><button id="close" aria-label="Close menu">×</button><a href="#home">Home</a><a href="#features">Features</a><a href="#devices">Devices</a><a href="#timeline">What’s New</a><a href="#about">About</a><a href="#community">Telegram</a><a href="#get" class="y">Download</a></div>
+
+<main id="home">
+<header class="hero">
+<svg id="rib" viewBox="0 0 800 520" aria-hidden="true"><defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="760" y2="0"><stop offset="0" stop-color="#FFE933"/><stop offset=".3" stop-color="#F43F9E"/><stop offset=".6" stop-color="#8B5CF6"/><stop offset="1" stop-color="#42B9FF"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="7"/></filter></defs><g id="rg1" fill="none" stroke="url(#rg)" stroke-width="2.2" filter="url(#bl)" opacity=".8"></g><g id="rg2" fill="none" stroke="url(#rg)" stroke-width="1.6"></g></svg>
+<div class="wrap">
+<div class="sh lab">2026 · Entertainment Reimagined</div>
+<h1><span>Your Entertainment.</span><span class="neon">Your Experience.</span></h1>
+<p>Discover a modern entertainment experience designed around intuitive navigation, smooth performance and a beautifully crafted interface.</p>
+<div class="cta"><a class="btn p" data-apk href="https://github.com/EliteManish/ElitePlex-updates/releases/download/v6.1.5/ElitePlex.apk" target="_blank" rel="noopener">Download APK</a><a class="btn g" href="#devices">Explore ElitePlex</a><a class="btn g" href="https://eliteplay.pages.dev/" target="_blank" rel="noopener">Visit website</a></div>
+<p class="note" style="margin-top:.9rem">Latest release · <b data-version>v6.1.5</b></p>
+<div class="side lab"><span>Mobile</span><span>Laptop</span><span>TV</span><span>Together</span></div>
+</div>
+<div class="wrap"><div class="pb">
+<div class="th"><img data-l alt="" width="40" height="40"></div><div><b>ElitePlex</b><small class="ee"><i>✦</i><i>✧</i><i>✦</i><i>✧</i>THE ELITE EXPERIENCE</small></div>
+<div class="wv" id="wv" aria-hidden="true"></div>
+<div class="sp" style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn p" data-apk href="https://github.com/EliteManish/ElitePlex-updates/releases/download/v6.1.5/ElitePlex.apk" target="_blank" rel="noopener">Download APK</a><a class="btn g" href="https://t.me/ElitePlex" target="_blank" rel="noopener">Join Telegram</a></div>
+</div></div>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="about"><div class="wrap">
+<div class="ab"><div class="rv"><div class="sh lab">Chapter 01 · About</div><h2>Entertainment, <span class="neon">Reimagined.</span></h2><br>
+<p>ElitePlex began in September 2026 as an Android and Android TV project with one question: what if browsing entertainment felt as polished as watching it?</p>
+<p>Each release since has focused on the same things: clearer navigation, faster performance, accessible controls and an interface that adapts from a phone to a living-room screen.</p></div>
+<div class="stats rv"><div><b class="y">3</b><span class="lab">Views: mobile, laptop, TV</span></div><div><b class="y">6+</b><span class="lab">Major releases since launch</span></div><div><b class="y">1</b><span class="lab">Interface, every screen</span></div></div></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<div class="sh lab rv">Chapter 02 · Features</div><h2 class="rv">Built for every screen.</h2><br><br>
+<div class="fg" id="fg"></div>
+</div></section>
+
+<section id="devices"><div class="wrap">
+<div class="sh lab rv">Chapter 03 · Devices</div><h2 class="rv">One Experience. <span class="neon">Multiple Screens.</span></h2><br>
+<p class="rv">The same interface scales from a handheld to a living-room display, with layouts tuned for touch, keyboard and remote.</p>
+<div class="dv rv" aria-label="ElitePlex on a TV, laptop and phone">
+<div class="fr tvd" id="d-tv"></div><span class="tag" style="left:2%;top:3%">Android TV</span>
+<div class="fr lap" id="d-lap"></div><div class="lb"></div><span class="tag" style="left:22%;bottom:3%">Laptop</span>
+<div class="fr phd" id="d-ph"></div><span class="tag" style="right:4%;top:12%">Mobile</span>
+</div>
+<div class="dg">
+<div class="rv"><h3>Mobile</h3><p>Thumb-friendly floating navigation and large artwork. Install the APK directly on your phone.</p></div>
+<div class="rv"><h3>Laptop & PC</h3><p>Run ElitePlex on Windows or Mac through an Android emulator such as MEmu.</p></div>
+<div class="rv"><h3>Android TV</h3><p>Big targets and clear focus states for remote control. Download the APK directly on the TV.</p></div>
+</div>
+</div></section>
+
+<section id="previews"><div class="wrap">
+<div class="sh lab rv">Chapter 04 · App preview</div><h2 class="rv">See the app.</h2><br>
+<div class="sc" id="sc" tabindex="0" aria-label="App screen previews, scroll horizontally"></div>
+<p class="note">Illustrated previews of the app’s layout and navigation.</p>
+</div></section>
+
+<section id="get"><div class="wrap">
+<div class="sh lab rv">Chapter 05 · Get the app</div><h2 class="rv">Install on any screen.</h2>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="gp rv" id="gp" role="tabpanel"></div>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+<div class="sh lab rv">Chapter 06 · Release history</div><h2 class="rv">Evolution.</h2><br>
+<div class="ev rv" id="latest-ev" hidden><h3 id="latest-ev-title">Latest release</h3><ul id="latest-ev-list"></ul></div>
+<div class="ev rv"><h3>September 2026</h3><ul><li>Initial Android Mobile and Android TV support</li><li>Movies and TV Shows</li><li>Multiple language support</li></ul></div>
+<div class="ev rv"><h3>September 17</h3><ul><li>Live TV feature announced</li><li>Improved navigation and performance</li></ul></div>
+<div class="ev rv"><h3>Version 3.2.1</h3><ul><li>New server integration announced</li></ul></div>
+<div class="ev rv"><h3>Oct 2026 · v4.0.0</h3><ul><li>Premium UI improvements</li><li>Live TV navigation fixes</li><li>Smoother experience</li></ul></div>
+<div class="ev rv"><h3>Nov 2026 · v5.0.0</h3><ul><li>UI improvements</li><li>Performance improvements</li><li>New features</li></ul></div>
+<div class="ev rv"><h3>Dec 2026 · v6.4</h3><ul><li>New MX Player provider announcement</li><li>Custom DNS (DoH)</li><li>Built-in speed test</li><li>Improved video player, HUD and controls</li><li>Update notifications</li><li>Android TV support</li><li>Bug fixes</li></ul></div>
+<p class="note">These are historical release announcements, not guarantees of current functionality.</p>
+</div></section>
+
+<section id="updates"><div class="wrap">
+<div class="sh lab rv">Chapter 07 · Latest updates</div>
+<div class="up rv"><div><span class="lab" id="up-label">Latest release · v6.1.5</span><h3 class="neon" id="up-title">ElitePlex v6.1.5</h3><p id="up-desc">What's new in ElitePlex v6.1.5. Release posts and files are shared on the official channels.</p>
+<div class="cta"><a class="btn p" data-apk href="https://github.com/EliteManish/ElitePlex-updates/releases/download/v6.1.5/ElitePlex.apk" target="_blank" rel="noopener">Download APK</a><a class="btn g" href="https://t.me/ElitePlex" target="_blank" rel="noopener">Release posts</a></div></div>
+<ul id="up-list"><li>Live TV now goes truly full-screen on Android TV, Google TV &amp; Fire TV</li><li>TV playback no longer forces portrait or traps the Back button</li><li>Live TV closes safely back to the TV landscape layout</li><li>Picture-in-Picture is hidden on TVs and guarded on Android 7.x</li><li>Better Fire TV detection and remote-friendly nav focus</li><li>Ethernet-only TVs can install the app (WiFi no longer required)</li><li>Safer notifications and faster anti-tamper startup</li><li>Keeps all v6.1.4 features and fixes</li></ul></div>
+</div></section>
+
+<section id="community"><div class="wrap">
+<div class="sh lab rv">Chapter 08 · Community</div>
+<h2 class="rv">Be Part of the Elite Community.</h2><br>
+<p class="rv" style="margin-bottom:2.5rem">Follow project announcements, development updates and community news.</p>
+<div class="party rv" id="party"><div id="sf" aria-hidden="true"></div><div class="pcn"><span class="lab">Telegram · official channel</span><h3 class="neon">Join the party.</h3><p>Release posts, new builds and community news, first.</p><a class="btn p big" id="join" href="https://t.me/ElitePlex" target="_blank" rel="noopener">✦ Join Telegram</a><small class="lab">t.me/ElitePlex</small></div></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<div class="sh lab rv">Frequently asked</div><h2 class="rv">Quick answers.</h2><br>
+<details class="rv"><summary>How do I install ElitePlex on my phone?</summary><p>Tap Download APK, allow installs from your browser if Android asks, then open the downloaded file and tap Install.</p></details>
+<details class="rv"><summary>Can I use it on a TV?</summary><p>Yes. Open this page in your Android TV browser, download the APK and install it from Downloads. Without a browser, use a file-manager or downloader app with the same link.</p></details>
+<details class="rv"><summary>How do I run it on a PC or laptop?</summary><p>Install an Android emulator such as MEmu, download the APK, then drag it into the emulator window or use its APK install button.</p></details>
+<details class="rv"><summary>Where do I find updates?</summary><p>Release posts appear on the Telegram channel, and the APK is hosted on GitHub Releases. Only install files from the official links on this page.</p></details>
+<details class="rv"><summary>Is everything in the app free to use?</summary><p>Third-party services and media have their own licensing. Use them only where you have the right to, as explained in the legal section below.</p></details>
+</div></section>
+
+<section id="legal"><div class="wrap">
+<div class="sh lab rv">Legal and transparency</div><h2 class="rv">Use it responsibly.</h2><br>
+<p class="rv">ElitePlex is presented as an informational software project. Features involving third-party services, media or streaming must only be used where the operator has the necessary authorization and distribution rights.</p>
+<div class="lg3">
+<div class="rv" id="copyright"><h3>Copyright information</h3><p>This site does not host copyrighted media, embed unauthorized streams, scrape protected services or provide access to unlicensed content. A disclaimer does not make unauthorized distribution legal.</p></div>
+<div class="rv" id="privacy"><h3>Privacy policy</h3><p>This page sets no cookies and has no trackers. It collects no personal data. Links to GitHub and Telegram open those services, which have their own privacy policies.</p></div>
+<div class="rv" id="terms"><h3>Terms of use</h3><p>Content here is informational. You are responsible for following the laws and licensing terms that apply to anything you access. Third-party names belong to their owners.</p></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+<a class="brand" href="#home"><img class="logo" data-l alt="" width="38" height="38">ElitePlex</a>
+<div class="big neon" aria-hidden="true">Elite<br>Plex</div>
+<p class="lab" style="margin-bottom:1.4rem">Entertainment, Reimagined.</p>
+<div class="fl"><a href="#home">Home</a><a href="#features">Features</a><a href="#timeline">Release History</a><a href="https://t.me/ElitePlex" target="_blank" rel="noopener">Telegram Community</a><a href="https://eliteplay.pages.dev/" target="_blank" rel="noopener">Website</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Use</a><a href="#copyright">Copyright Information</a></div>
+<div class="copy lab">Copyright © 2026 ElitePlex. All rights reserved.</div>
+</div></footer>
+<canvas id="cfx" aria-hidden="true"></canvas>
+<aside id="pop" role="dialog" aria-labelledby="pt" hidden><button id="pc" aria-label="Close">×</button><span class="lab">✦ Elite community</span><h4 id="pt">Join the party on Telegram</h4><p>Release posts and updates, first.</p><a class="btn p" id="pj" href="https://t.me/ElitePlex" target="_blank" rel="noopener">Join Telegram</a></aside>
+<button id="top" aria-label="Back to top">↑</button>
+
+<script src="version.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L=$('link[rel=icon]').href,DEFAULT_APK='https://github.com/EliteManish/ElitePlex-updates/releases/download/v6.1.5/ElitePlex.apk';
+let APK=DEFAULT_APK;
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// neon ribbon
+let d='';for(let i=0;i<28;i++){let p='';for(let k=0;k<=100;k++){const t=k/100*Math.PI*2,a=290+i*2.4,x=400+a*Math.sin(t)+i*1.1*Math.cos(2*t),y=260+(150+Math.sin(i/4)*10)*Math.sin(2*t+i*.035)+i*1.3*Math.sin(t);p+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}d+=`<path d="${p}Z"/>`}
+$('#rg1').innerHTML=d;$('#rg2').innerHTML=d;
+// waveform
+$('#wv').innerHTML=Array.from({length:46},(_,i)=>`<i style="height:${20+Math.abs(Math.sin(i*1.7))*80}%;animation-delay:${(i%9)*-.13}s"></i>`).join('');
+// marquee
+const w="MOVIES // SERIES // LIVE TV // DISCOVERY // TECHNOLOGY // ENTERTAINMENT // ELITEPLEX //".split(" ");
+$('#mq').innerHTML=[...w,...w,...w,...w].map(t=>`<span>${t}</span>`).join('');
+// features
+const S=d=>`<svg viewBox="0 0 120 80">${d}</svg>`;
+const F=[["Movies","Explore movie information and collections.",S('<rect x="14" y="10" width="92" height="60" rx="8"/><path d="M50 28l26 12-26 12z"/>')],
+["TV Shows","Discover series and episodes.",S('<rect x="12" y="14" width="96" height="46" rx="6"/><path d="M44 70h32M60 60v10"/>')],
+["Multiple Languages","Explore available language options.",S('<circle cx="60" cy="40" r="28"/><path d="M32 40h56M60 12c-18 16-18 40 0 56M60 12c18 16 18 40 0 56"/>')],
+["Modern Player Experience","Improved player interface and controls.",S('<rect x="12" y="14" width="96" height="52" rx="8"/><path d="M24 54h72"/><circle cx="58" cy="54" r="4"/>')],
+["Android TV Support","Interface designed for television screens.",S('<rect x="10" y="12" width="100" height="56" rx="8"/><rect x="26" y="26" width="24" height="16" rx="3"/><rect x="58" y="26" width="24" height="16" rx="3"/>')],
+["Smooth Performance","Performance improvements and bug fixes.",S('<path d="M12 60a48 48 0 0196 0"/><path d="M60 60l24-26"/><circle cx="60" cy="60" r="4"/>')],
+["Custom DNS","DNS-over-HTTPS configuration information.",S('<rect x="22" y="12" width="76" height="22" rx="5"/><rect x="22" y="46" width="76" height="22" rx="5"/><path d="M34 23h.1M34 57h.1"/>')],
+["Speed Test","Built-in network speed testing feature.",S('<path d="M16 58A44 44 0 0160 18a44 44 0 0144 40"/><path d="M60 58L44 34"/><path d="M20 66h80"/>')]];
+$('#fg').innerHTML=F.map(f=>`<article class="card rv"><div class="ico">${f[2]}</div><div><h3>${f[0]}</h3><p>${f[1]}</p></div></article>`).join('');
+// shared UI pieces
+const nav=a=>`<div class="pn">${['Home','Movies','Series','Live TV','Settings'].map((n,i)=>i==a?`<b>${n}</b>`:'<u></u>').join('')}</div>`;
+const tiles=n=>Array.from({length:n},()=>'<div class="t"><s>★</s></div>').join('');
+const U=(m,n)=>`<div class="u${m?' m':''}"><div class="hd"><img data-l alt=""><i></i><i></i><i></i></div><div class="bn"><u></u></div><div class="rw">${tiles(n)}</div>${m?nav(0):''}</div>`;
+$('#d-tv').innerHTML=U(0,5);$('#d-lap').innerHTML=U(0,4);$('#d-ph').innerHTML=U(1,2);
+// previews
+const P=[
+["Home","Featured titles, platforms and Continue Watching.",`<div class="ph"><div class="top"><img data-l alt="" width="20" height="20">ElitePlex</div><div class="ht"><em>Top Rated</em><span style="font-size:16px">Featured title</span><u></u></div><h4>Streaming Platforms</h4><div class="dots"><u></u><u></u><u></u><u></u></div><h4>Continue Watching</h4><div class="g2" style="grid-template-rows:60px">${tiles(2)}</div>${nav(0)}</div>`],
+["Movies","Browse the movie library in a clean grid.",`<div class="ph"><span style="font-size:17px">Browse Movies</span><div class="g2">${tiles(6)}</div>${nav(1)}</div>`],
+["Series","Discover TV series and episodes.",`<div class="ph"><span style="font-size:17px">Browse TV Series</span><div class="g2">${tiles(6)}</div>${nav(2)}</div>`],
+["Live TV","Channel categories and a searchable grid.",`<div class="ph"><span class="live" style="font-size:17px">Live TV</span><div class="chips"><u></u><u></u><u></u><u></u></div><div class="g2">${Array(6).fill('<div class="lc"><u></u><i></i></div>').join('')}</div>${nav(3)}</div>`],
+["Video Player","Playback HUD with seek, skip and settings.",`<div class="pl"><div class="a"><u></u>Now playing</div><div class="c"><span>↺10</span><b>❚❚</b><span>↻10</span></div><div class="s"></div><span class="tm">1:53:51 · 2:40:21</span></div>`,1]];
+$('#sc').innerHTML=P.map(p=>`<figure${p[3]?' class="w"':''}>${p[2]}<figcaption><b style="font-family:var(--h)">${p[0]}</b><p style="font-size:.85rem">${p[1]}</p></figcaption></figure>`).join('');
+document.querySelectorAll('[data-l]').forEach(i=>i.src=L);
+// get app tabs
+const G={Mobile:["Install on your phone","Direct APK install, no extra tools.",["Tap Download APK. Your browser saves ElitePlex.apk.","If Android asks, allow installs from this browser in Settings (Install unknown apps).","Open the downloaded file and tap Install, then open ElitePlex."]],
+"Android TV":["Download straight to your TV","Get the APK directly on the television.",["Open the browser on your Android TV and visit this page, or the website link below.","Select Download APK and wait for the file to finish.","Open it from Downloads and allow installs from that app if asked. If your TV has no browser, use a file-manager or downloader app with the same link."]],
+"Laptop / PC":["Run it on a PC with an emulator","Use an Android emulator such as MEmu.",["Install an Android emulator such as MEmu from its official website.","Download the APK on your PC using the button.","Drag the APK into the MEmu window, or use the emulator’s APK install button.","Open ElitePlex from the emulator’s home screen."]]};
+const tb=$('#tabs'),gp=$('#gp');
+function tab(k){tb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));const g=G[k];
+gp.innerHTML=`<div><span class="lab">For ${e(k)}</span><h3>${g[0]}</h3><p>${g[1]}</p><div class="cta"><a class="btn p" data-apk href="${APK}" target="_blank" rel="noopener">Download APK</a><a class="btn g" href="https://eliteplay.pages.dev/" target="_blank" rel="noopener">Visit website</a></div><p class="note">Hosted on GitHub Releases. Install only files from the official links on this page.</p></div><ol>${g[2].map(s=>`<li>${s}</li>`).join('')}</ol>`}
+Object.keys(G).forEach(k=>{const b=document.createElement('button');b.textContent='For '+k;b.dataset.k=k;b.role='tab';b.onclick=()=>tab(k);tb.append(b)});tab('Mobile');
+// latest version: same version.json the app uses for update checks
+function parseChangelog(v){
+  const lines=String(v.changelog||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  let title=lines.shift()||'';
+  if(!/^ElitePlex\b/i.test(title)){if(title)lines.unshift(title);title='ElitePlex v'+v.versionName}
+  return {title,bullets:lines.map(s=>s.replace(/^[•·▪◦*\-–—]\s*/,'')).filter(Boolean)};
+}
+function safeUrl(url){try{const u=new URL(url);return /^https?:$/.test(u.protocol)?u.href:DEFAULT_APK}catch(x){return DEFAULT_APK}}
+function renderVersion(v){
+  if(!v||!v.versionName)return;
+  const {title,bullets}=parseChangelog(v),url=safeUrl(v.downloadUrl);
+  APK=url;
+  document.querySelectorAll('a[data-apk]').forEach(a=>a.href=url);
+  document.querySelectorAll('[data-version]').forEach(n=>n.textContent='v'+v.versionName);
+  const label=$('#up-label'),ut=$('#up-title'),desc=$('#up-desc'),list=$('#up-list');
+  if(label)label.textContent='Latest release · v'+v.versionName;
+  if(ut)ut.textContent=title;
+  if(desc)desc.textContent='What\u2019s new in '+title+'. Release posts and files are shared on the official channels.';
+  if(list&&bullets.length)list.innerHTML=bullets.map(b=>`<li>${e(b)}</li>`).join('');
+  const ev=$('#latest-ev');
+  if(ev&&bullets.length){
+    $('#latest-ev-title').textContent='Latest · v'+v.versionName;
+    $('#latest-ev-list').innerHTML=bullets.map(b=>`<li>${e(b)}</li>`).join('');
+    ev.hidden=false;ev.classList.add('in');
+  }
+}
+if(window.ElitePlexVersion){
+  window.ElitePlexVersion.load().then(renderVersion).catch(()=>{});
+}
+// nav / drawer / top
+const n=$('#nav'),top=$('#top'),dr=$('#drawer'),bg=$('#burger');
+const tg=o=>{dr.classList.toggle('o',o);dr.setAttribute('aria-hidden',!o);bg.setAttribute('aria-expanded',o)};
+bg.onclick=()=>tg(true);$('#close').onclick=()=>tg(false);dr.querySelectorAll('a').forEach(a=>a.onclick=()=>tg(false));
+addEventListener('keydown',x=>x.key==='Escape'&&tg(false));
+top.onclick=()=>scrollTo({top:0,behavior:rm?'auto':'smooth'});
+const rib=$('#rib');
+addEventListener('scroll',()=>{n.classList.toggle('s',scrollY>40);top.classList.toggle('v',scrollY>800);if(!rm&&scrollY<1200)rib.style.transform=`translateY(calc(-52% + ${scrollY*.12}px)) rotate(${scrollY*.01}deg)`},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+// party: confetti, sparkles, popup
+const cv=$('#cfx'),cx=cv.getContext('2d'),CO=['#FFE933','#F43F9E','#8B5CF6','#42B9FF','#34D399'];let ps=[],raf=0;
+const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();addEventListener('resize',fit);
+function burst(x,y,n=70){if(rm)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*7;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,s:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:CO[i%5],l:90+Math.random()*50})}if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>p.l-->0&&p.y<cv.height+20);for(const p of ps){p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}raf=ps.length?requestAnimationFrame(tick):0}
+$('#sf').innerHTML=Array.from({length:28},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${8+Math.random()*16}px;animation-delay:${Math.random()*3}s;color:${CO[Math.floor(Math.random()*5)]}">✦</i>`).join('');
+const at=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+const J=$('#join');J.addEventListener('click',()=>burst(...at(J),110));J.addEventListener('mouseenter',()=>burst(...at(J),25));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();burst(innerWidth/2,Math.max(at(J)[1],140),90)}},{threshold:.5}).observe($('#party'));
+const pop=$('#pop');let seen=0;try{seen=sessionStorage.getItem('ep-pop')}catch(x){}
+const hide=()=>{pop.hidden=true;try{sessionStorage.setItem('ep-pop','1')}catch(x){}};
+if(!seen)setTimeout(()=>{if(pop.hidden){pop.hidden=false;burst(...at(pop),60)}},9000);
+$('#pc').onclick=hide;$('#pj').onclick=()=>{burst(...at($('#pj')),90);hide()};
+addEventListener('keydown',x=>x.key==='Escape'&&!pop.hidden&&hide());
+})();
+</script>
 </body>
 </html>
