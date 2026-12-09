@@ -9,34 +9,44 @@ const fs = require('fs');
 const path = require('path');
 
 const root = __dirname;
-const publicFiles = [
-  'index.html',
-  'download.html',
-  'share.html',
-  'version.js',
-  'logo.png',
-  'Home.png',
-  'LiveTV.png',
-  'Movies.png',
-  'Series.png',
-  'Video_Player.png',
-  'google5d3a41196d6adc6c.html',
-  '.well-known/assetlinks.json'
-];
-
 const outputDirs = ['dist', 'build', 'public', 'out'];
+
+const publicExtensions = new Set([
+  '.html', '.js', '.css', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico',
+  '.xml', '.txt', '.webmanifest', '.json'
+]);
+const skipFiles = new Set(['package.json', 'package-lock.json', 'build.js']);
+const publicDirs = ['.well-known'];
+
+function copyFile(relativePath, targetDir) {
+  const source = path.join(root, relativePath);
+  if (!fs.existsSync(source)) return;
+  const destination = path.join(targetDir, relativePath);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.copyFileSync(source, destination);
+}
+
+function copyDir(relativeDir, targetDir) {
+  const sourceDir = path.join(root, relativeDir);
+  if (!fs.existsSync(sourceDir)) return;
+  for (const entry of fs.readdirSync(sourceDir, { withFileTypes: true })) {
+    const relativePath = path.join(relativeDir, entry.name);
+    if (entry.isDirectory()) copyDir(relativePath, targetDir);
+    else copyFile(relativePath, targetDir);
+  }
+}
+
+const publicFiles = fs.readdirSync(root, { withFileTypes: true })
+  .filter(entry => entry.isFile())
+  .map(entry => entry.name)
+  .filter(name => !skipFiles.has(name))
+  .filter(name => publicExtensions.has(path.extname(name).toLowerCase()));
 
 for (const dir of outputDirs) {
   const target = path.join(root, dir);
   fs.mkdirSync(target, { recursive: true });
-  for (const file of publicFiles) {
-    const source = path.join(root, file);
-    if (fs.existsSync(source)) {
-      const destination = path.join(target, file);
-      fs.mkdirSync(path.dirname(destination), { recursive: true });
-      fs.copyFileSync(source, destination);
-    }
-  }
+  for (const file of publicFiles) copyFile(file, target);
+  for (const dirName of publicDirs) copyDir(dirName, target);
 }
 
 console.log('ElitePlex static site prepared for Cloudflare Pages.');

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /functions/
+Disallow: /download
+Disallow: /download.html
+Disallow: /share
+Disallow: /share.html
+
+Sitemap: https://eliteplex.pages.dev/sitemap.xml
