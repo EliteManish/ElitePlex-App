@@ -10,6 +10,18 @@
 
 <title>Open in ElitePlex</title>
 
+<!-- Share preview cards (Telegram, WhatsApp, X, Facebook, Discord, ...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ElitePlex">
+<meta property="og:title" content="Watch on ElitePlex">
+<meta property="og:description" content="Open this movie or series in ElitePlex — Movies, Series and Live TV for phone and TV.">
+<meta property="og:image" content="https://eliteplex.pages.dev/logo.png">
+<meta property="og:url" content="https://eliteplex.pages.dev/share.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Watch on ElitePlex">
+<meta name="twitter:description" content="Open this movie or series in ElitePlex.">
+<meta name="twitter:image" content="https://eliteplex.pages.dev/logo.png">
+
 <style>
 :root {
   color-scheme: dark;
@@ -417,6 +429,25 @@ body {
   var copyBtn = document.getElementById('copyBtn');
 
   var shareUrl = window.location.href;
+
+  // Keep social preview cards in sync with the shared title/poster.
+  function setMeta(attr, key, value) {
+    var el = document.querySelector('meta[' + attr + '="' + key + '"]');
+    if (el) el.setAttribute('content', value);
+  }
+  var posterUrl = params.get('poster') || 'https://eliteplex.pages.dev/logo.png';
+  var providerLabel = providerNames[provider] || provider;
+  var ogTitle = name ? (name + ' — ElitePlex') : 'Watch on ElitePlex';
+  var ogDesc = (isTv ? 'Series' : 'Movie') +
+    (providerLabel ? ' · ' + providerLabel : '') + ' — open in ElitePlex for Movies, Series and Live TV.';
+  setMeta('property', 'og:title', ogTitle);
+  setMeta('property', 'og:description', ogDesc);
+  setMeta('property', 'og:image', posterUrl);
+  setMeta('property', 'og:url', shareUrl);
+  setMeta('name', 'twitter:title', ogTitle);
+  setMeta('name', 'twitter:description', ogDesc);
+  setMeta('name', 'twitter:image', posterUrl);
+  document.title = ogTitle;
 
   var deepParams = new URLSearchParams(params.toString());
   var deepLink = 'eliteplex://open?' + deepParams.toString();
