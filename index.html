@@ -443,7 +443,7 @@ function renderHistory(releases){
     const apk=(r.assets||[]).find(a=>/ElitePlex\.apk$/i.test(a.name));
     const date=r.published_at?new Date(r.published_at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';
     const badge=i===0?' · Latest':'';
-    return `<div class="ev rv"><h3>${e(title)} <span class="lab">${e(r.tag_name)}${badge}${date?' · '+e(date):''}</span></h3>`+
+    return `<div class="ev in"><h3>${e(title)} <span class="lab">${e(r.tag_name)}${badge}${date?' · '+e(date):''}</span></h3>`+
       `<ul>${bullets.length?bullets.map(b=>`<li>${e(b)}</li>`).join(''):'<li>Release notes available on GitHub.</li>'}</ul>`+
       `<div class="cta">${apk?`<a class="btn p" href="${e(safeUrl(apk.browser_download_url))}" target="_blank" rel="noopener">Download APK</a>`:''}`+
       `<a class="btn g" href="${e(r.html_url||'https://github.com/EliteManish/ElitePlex-updates/releases')}" target="_blank" rel="noopener">Release post</a></div></div>`;
