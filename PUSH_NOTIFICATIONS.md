@@ -17,6 +17,8 @@ Both are driven by the same `version.json` the app already uses.
 | --- | --- |
 | `sw.js` | Service worker: receives push messages and opens `/#timeline` on tap. |
 | `push-client.js` | Asks permission, subscribes with the VAPID public key, calls the API. |
+| `stats.js` | Refreshes the hero strip (installs, online, alert subscribers) every minute. |
+| `functions/api/stats.js` | Aggregates Firebase installs/online + KV subscribers, cached 60s. |
 | `functions/api/push/subscribe.js` | Stores a subscription in Cloudflare KV. |
 | `functions/api/push/unsubscribe.js` | Removes a subscription. |
 | `functions/api/push/broadcast.js` | Sends a message to every subscription (secret protected). |
@@ -88,6 +90,27 @@ curl -X POST https://eliteplex.pages.dev/api/push/broadcast \
 
 On the site: tap **🔔 Get update alerts** → allow notifications → send the test
 command above. The notification should appear and open the release section.
+
+## Live numbers on the site
+
+The hero shows three auto-updating values from `GET /api/stats` (refreshed
+every 60 seconds):
+
+- **Installs** — Firebase RTDB `stats/totalDownloads`, which the app increments
+  once per installation.
+- **Online now** — number of children under `stats/online`, maintained by the
+  app's presence listener.
+- **Update alerts** — number of push subscriptions stored in KV.
+
+The endpoint caches for 60 seconds and the cache is cleared as soon as someone
+subscribes or unsubscribes, so the alert count stays current.
+
+## Notification icon
+
+`icon-192.png` (large icon), `badge-72.png` (white monochrome status-bar badge),
+`icon-512.png` and `icon-maskable-512.png` (PWA / Add to Home Screen) are used by
+`sw.js`, `broadcast.js` and `manifest.webmanifest`. Replace those four files to
+rebrand notifications.
 
 ## Notes
 

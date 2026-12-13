@@ -23,8 +23,8 @@ self.addEventListener('push', event => {
   const title = data.title || 'ElitePlex update';
   const options = {
     body: data.body || 'A new ElitePlex update is available.',
-    icon: data.icon || '/logo.png',
-    badge: '/logo.png',
+    icon: data.icon || '/icon-192.png',
+    badge: '/badge-72.png',
     tag: data.tag || 'eliteplex-update',
     renotify: true,
     data: { url: data.url || DEFAULT_URL }

@@ -4,7 +4,8 @@ import {
   cleanText,
   isAuthorized,
   pushConfigured,
-  vapidKeys
+  vapidKeys,
+  clearStatsCache
 } from './_lib.js';
 
 /*
@@ -92,7 +93,7 @@ export async function onRequestPost({ request, env }) {
 
   const vapid = vapidKeys(env);
   const message = {
-    data: { title, body, url, tag, icon: '/logo.png' },
+    data: { title, body, url, tag, icon: '/icon-192.png' },
     options: { ttl: 86400, urgency: 'normal', topic: tag.slice(0, 32) }
   };
 
@@ -123,6 +124,8 @@ export async function onRequestPost({ request, env }) {
       }
     }
   }
+
+  if (removed > 0) await clearStatsCache(request);
 
   return json({ ok: true, total: subscriptions.length, sent, failed, removed });
 }

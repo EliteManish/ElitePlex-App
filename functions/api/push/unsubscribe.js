@@ -1,4 +1,4 @@
-import { json, sha256Hex, pushConfigured } from './_lib.js';
+import { json, sha256Hex, pushConfigured, clearStatsCache } from './_lib.js';
 
 // POST /api/push/unsubscribe
 // Body: { endpoint: "https://..." }
@@ -20,5 +20,6 @@ export async function onRequestPost({ request, env }) {
   }
 
   await env.PUSH_KV.delete('sub:' + await sha256Hex(endpoint));
+  await clearStatsCache(request);
   return json({ ok: true });
 }

@@ -1,4 +1,4 @@
-import { json, sha256Hex, validSubscription, pushConfigured } from './_lib.js';
+import { json, sha256Hex, validSubscription, pushConfigured, clearStatsCache } from './_lib.js';
 
 // POST /api/push/subscribe
 // Body: { subscription: { endpoint, expirationTime, keys: { p256dh, auth } } }
@@ -32,5 +32,6 @@ export async function onRequestPost({ request, env }) {
   };
 
   await env.PUSH_KV.put('sub:' + id, JSON.stringify(record));
+  await clearStatsCache(request);
   return json({ ok: true });
 }

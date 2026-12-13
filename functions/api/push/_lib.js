@@ -66,3 +66,14 @@ export function vapidKeys(env) {
 export function pushConfigured(env) {
   return Boolean(env.PUSH_KV && env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY);
 }
+
+// Drop the cached /api/stats response so the public subscriber count updates
+// as soon as someone turns alerts on or off.
+export async function clearStatsCache(request) {
+  try {
+    if (typeof caches === 'undefined') return;
+    await caches.default.delete(new Request(new URL('/api/stats', request.url).toString(), { method: 'GET' }));
+  } catch (error) {
+    // Cache is best effort only.
+  }
+}
