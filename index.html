@@ -208,6 +208,21 @@ h1 span{display:block}
 #cfx{position:fixed;inset:0;z-index:90;pointer-events:none}
 #pop{position:fixed;left:1.2rem;bottom:1.2rem;z-index:80;width:min(340px,calc(100% - 5.6rem));padding:1.3rem;border-radius:24px;background:linear-gradient(135deg,#2a1450,#14101f);border:1px solid rgba(255,233,51,.5);box-shadow:0 30px 80px -20px rgba(244,63,158,.6);display:flex;flex-direction:column;gap:.6rem;animation:pu .6s cubic-bezier(.2,.9,.3,1.3)}
 #pop[hidden]{display:none}#pop h4{font-size:1.4rem}#pop .btn{align-self:flex-start;margin-top:.4rem}
+/* update alerts */
+#ub{position:fixed;top:calc(78px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-180%);width:min(720px,calc(100% - 2rem));z-index:75;display:flex;align-items:center;gap:.9rem;padding:.8rem 1rem;border-radius:18px;background:linear-gradient(135deg,rgba(46,20,86,.98),rgba(17,14,26,.98));border:1px solid rgba(255,233,51,.55);box-shadow:0 24px 60px -24px rgba(0,0,0,.9);transition:transform .5s cubic-bezier(.2,.9,.3,1.15);visibility:hidden}
+#ub.in{transform:translate(-50%,0);visibility:visible}
+#ub[hidden]{display:none}
+#ub .ic{font-size:1.35rem;line-height:1;flex:none}
+#ub .tx{min-width:0;flex:1}
+#ub b{display:block;font:600 .92rem var(--b)}
+#ub .tx p{font-size:.78rem;line-height:1.4;color:var(--mu);margin:.1rem 0 0;max-width:none;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#ub .go{padding:.55rem 1.1rem;font-size:.8rem;flex:none}
+#ub .x{background:0;border:0;color:var(--mu);font-size:1.4rem;line-height:1;cursor:pointer;flex:none;padding:.2rem}
+#ub .x:hover{color:#fff}
+#tt{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,150%);z-index:90;padding:.8rem 1.2rem;border-radius:14px;background:rgba(18,20,25,.96);border:1px solid var(--ln);font-size:.85rem;max-width:calc(100% - 2rem);text-align:center;transition:transform .4s,opacity .4s;opacity:0;pointer-events:none}
+#tt.in{transform:translate(-50%,0);opacity:1}
+@media(max-width:600px){#ub{top:calc(72px + env(safe-area-inset-top,0px));gap:.6rem;padding:.7rem .8rem}#ub .ic{display:none}}
+@media(max-width:1100px){.links [data-ntf]{display:none}}
 #pc{position:absolute;top:.5rem;right:.8rem;background:0;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
 @keyframes pu{from{transform:translateY(40px) scale(.9);opacity:0}}
 /* faq */
@@ -234,10 +249,10 @@ footer{padding:4rem 0 2rem;overflow:hidden;border-top:1px solid var(--ln)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE933"/><stop offset=".5" stop-color="#F43F9E"/><stop offset="1" stop-color="#42B9FF"/></linearGradient></defs></svg>
 <nav id="nav"><div class="wrap">
 <a class="brand" href="#home" aria-label="ElitePlex home"><img class="logo" data-l alt="ElitePlex logo" width="38" height="38">ElitePlex</a>
-<div class="links"><a href="#home">Home</a><a href="#features">Features</a><a href="#devices">Devices</a><a href="#timeline">What’s New</a><a href="#about">About</a><a href="#community">Telegram</a><a class="btn o" href="#get">Download →</a></div>
+<div class="links"><a href="#home">Home</a><a href="#features">Features</a><a href="#devices">Devices</a><a href="#timeline">What’s New</a><a href="#about">About</a><a href="#community">Telegram</a><button class="btn o" data-ntf type="button">🔔 Alerts</button><a class="btn o" href="#get">Download →</a></div>
 <button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
 </div></nav>
-<div id="drawer" aria-hidden="true"><button id="close" aria-label="Close menu">×</button><a href="#home">Home</a><a href="#features">Features</a><a href="#devices">Devices</a><a href="#timeline">What’s New</a><a href="#about">About</a><a href="#community">Telegram</a><a href="#get" class="y">Download</a></div>
+<div id="drawer" aria-hidden="true"><button id="close" aria-label="Close menu">×</button><a href="#home">Home</a><a href="#features">Features</a><a href="#devices">Devices</a><a href="#timeline">What’s New</a><a href="#about">About</a><a href="#community">Telegram</a><a href="#get" class="y">Download</a><button class="btn g" data-ntf type="button" style="font-family:var(--b);font-size:.95rem;letter-spacing:0;align-self:flex-start">🔔 Alerts</button></div>
 
 <main id="home">
 <header class="hero">
@@ -246,7 +261,7 @@ footer{padding:4rem 0 2rem;overflow:hidden;border-top:1px solid var(--ln)}
 <div class="sh lab">2026 · Entertainment Reimagined</div>
 <h1><span class="vh">ElitePlex APK download — </span><span>Your Entertainment.</span><span class="neon">Your Experience.</span></h1>
 <p>Discover ElitePlex, a modern entertainment app for Android phones, Android TV, Google TV and Fire TV. Download the APK, explore movies, series and Live TV, and follow every release.</p>
-<div class="cta"><a class="btn p" data-apk href="https://github.com/EliteManish/ElitePlex-updates/releases/download/v6.1.10/ElitePlex.apk" target="_blank" rel="noopener">Download APK</a><a class="btn g" href="#devices">Explore ElitePlex</a><a class="btn g" href="https://eliteplay.pages.dev/" target="_blank" rel="noopener">Visit website</a></div>
+<div class="cta"><a class="btn p" data-apk href="https://github.com/EliteManish/ElitePlex-updates/releases/download/v6.1.10/ElitePlex.apk" target="_blank" rel="noopener">Download APK</a><a class="btn g" href="#devices">Explore ElitePlex</a><button class="btn g" data-ntf type="button">🔔 Get update alerts</button><a class="btn g" href="https://eliteplay.pages.dev/" target="_blank" rel="noopener">Visit website</a></div>
 <p class="note" style="margin-top:.9rem">Latest release · <b data-version>v6.1.10</b></p>
 <div class="side lab"><span>Mobile</span><span>Laptop</span><span>TV</span><span>Together</span></div>
 </div>
@@ -352,9 +367,11 @@ footer{padding:4rem 0 2rem;overflow:hidden;border-top:1px solid var(--ln)}
 <div class="copy lab">Copyright © 2026 ElitePlex. All rights reserved.</div>
 </div></footer>
 <canvas id="cfx" aria-hidden="true"></canvas>
+<aside id="ub" role="status" aria-live="polite" hidden><span class="ic" aria-hidden="true">🔔</span><div class="tx"><b id="ub-t">New update available</b><p id="ub-d">A new ElitePlex build is ready to download.</p></div><a class="btn p go" id="ub-go" href="#get">Download</a><button class="x" id="ub-x" type="button" aria-label="Dismiss update notice">×</button></aside>
 <aside id="pop" role="dialog" aria-labelledby="pt" hidden><button id="pc" aria-label="Close">×</button><span class="lab">✦ Elite community</span><h4 id="pt">Join the party on Telegram</h4><p>Release posts and updates, first.</p><a class="btn p" id="pj" href="https://t.me/ElitePlex" target="_blank" rel="noopener">Join Telegram</a></aside>
 <button id="top" aria-label="Back to top">↑</button>
 
+<script src="push-client.js"></script>
 <script src="version.js"></script>
 <script src="releases.js"></script>
 <script>
@@ -431,6 +448,59 @@ function renderVersion(v){
     $('#latest-ev-list').innerHTML=bullets.map(b=>`<li>${e(b)}</li>`).join('');
     ev.hidden=false;ev.classList.add('in');
   }
+  showNewUpdate(v,url);
+}
+// In-site "new update" banner: shown when versionCode is higher than the last
+// version this browser saw. Does not need push permission or a backend.
+function showNewUpdate(v,url){
+  const vc=Number(v.versionCode)||0;
+  let seen=0;try{seen=Number(localStorage.getItem('ep-seen-vc'))||0}catch(x){}
+  if(!seen){try{localStorage.setItem('ep-seen-vc',String(vc))}catch(x){}return}
+  if(vc<=seen)return;
+  const el=$('#ub');if(!el)return;
+  const {title,bullets}=parseChangelog(v);
+  $('#ub-t').textContent=title+' is available';
+  $('#ub-d').textContent=bullets[0]||'A new build is ready to download.';
+  const go=$('#ub-go');go.href=url;
+  const remember=()=>{try{localStorage.setItem('ep-seen-vc',String(vc))}catch(x){}};
+  $('#ub-x').onclick=()=>{el.classList.remove('in');remember();setTimeout(()=>{el.hidden=true},450)};
+  go.onclick=remember;
+  el.hidden=false;void el.offsetWidth;el.classList.add('in');
+}
+function toast(msg){
+  let t=$('#tt');
+  if(!t){t=document.createElement('div');t.id='tt';t.setAttribute('role','status');document.body.append(t)}
+  t.textContent=msg;void t.offsetWidth;t.classList.add('in');
+  clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('in'),4200);
+}
+const push=window.ElitePlexPush;
+if(push){
+  const btns=[...document.querySelectorAll('[data-ntf]')];
+  const sync=async()=>{
+    const s=await push.state();
+    btns.forEach(b=>{
+      b.hidden=s==='unsupported';
+      b.disabled=s==='denied';
+      b.textContent=s==='subscribed'?'🔔 Alerts on':s==='denied'?'🔔 Alerts blocked':'🔔 Get update alerts';
+      b.title=s==='denied'?'Allow notifications for this site in your browser settings.':'';
+    });
+  };
+  btns.forEach(b=>b.addEventListener('click',async()=>{
+    if(b.disabled)return;
+    try{
+      const s=await push.state();
+      if(s==='subscribed'){
+        if(confirm('Turn off ElitePlex update alerts?')){await push.disable();toast('Update alerts turned off.')}
+      }else{
+        const r=await push.enable();
+        if(r.ok)toast('Update alerts are on. We will notify you about new releases.');
+        else if(r.reason==='denied')toast('Notifications are blocked. Allow them for this site in your browser settings.');
+        else toast('Could not enable update alerts on this browser.');
+      }
+    }catch(x){toast('Could not enable update alerts right now.')}
+    sync();
+  }));
+  sync();
 }
 // Release history: show every published version, not just the newest one.
 function renderHistory(releases){
